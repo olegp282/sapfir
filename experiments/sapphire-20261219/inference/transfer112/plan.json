@@ -1,0 +1,18 @@
+{
+  "models": {
+    "qwen": "qwen3.6-35b-a3b/latest"
+  },
+  "temperature": 0,
+  "reasoning_effort": "low",
+  "max_tokens": 8192,
+  "max_attempts": 112,
+  "workers_per_model": 3,
+  "archived": 8,
+  "order": "filtered 1_transfer.jsonl, seed 2718",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "sha256": {
+    "inputs.jsonl": "37c2c5c21e0c7d3c1907735cf19f4e9ffa68e718cdceda0a1d212bc459a6d56a",
+    "private_key.jsonl": "dd84b5a02f8ad7a29951690b132e79670d13e531f39117c5cc9f3d2ab7a1b515",
+    "archived_inputs.jsonl": "667d37b7d2454020042f42d1289b1c0e6c6a17ee39643adad2cc768f3b8ab5e3"
+  }
+}

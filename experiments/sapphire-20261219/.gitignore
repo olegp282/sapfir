@@ -1,0 +1,17 @@
+inference/**/runs/
+inference/**/claims/
+inference/real/queue/
+inference/real/pilot16/
+inference/real/qwen36_*/
+inference/noise/
+inference/noise_v4/
+inference/transfer112/*.jsonl
+inference/retry3/*.jsonl
+inference/next_real/*.json*
+inference/gpu/output*/
+.env*
+
+inference/real/icews_cases.jsonl
+inference/real/legal.jsonl
+inference/real/conditional.jsonl
+inference/validate_v3/

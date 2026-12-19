@@ -1,0 +1,32 @@
+{
+  "seed": 19122026,
+  "excluded_fold": 0,
+  "sample": [
+    "H055",
+    "H090",
+    "H094",
+    "H049",
+    "H058",
+    "H086",
+    "H084",
+    "H065",
+    "H059",
+    "H062"
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "models": {
+    "qwen": "qwen3.6-35b-a3b/latest",
+    "deepseek": "deepseek-v4.1-flash"
+  },
+  "temperature": 0,
+  "reasoning_effort": "low",
+  "max_tokens": 8192,
+  "per_model": 40,
+  "max_attempts": 80,
+  "workers_per_model": 4,
+  "sha256": {
+    "inputs.jsonl": "96e8f3e01f530f5ff497b575f4b537da77e4740116e4ee0cf6248bbe8984cb49",
+    "private_key.jsonl": "27cf4679777e4221b14b73b108397790725c627d59a1a4bb107e9920f13a6217"
+  },
+  "source": "364bd646464c773ae969c250067f749a4c70b2656ee1d1f3d5bfbfc678bdf152"
+}

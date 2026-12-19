@@ -1,0 +1,10 @@
+{
+  "python": "3.13.16",
+  "gpu": "Tesla T4",
+  "vram_bytes": 15636037632,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "huggingface_hub": "1.33.0",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+}

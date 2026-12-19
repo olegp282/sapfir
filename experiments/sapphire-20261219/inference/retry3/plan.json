@@ -1,0 +1,19 @@
+{
+  "models": {
+    "qwen": "qwen3.6-35b-a3b/latest"
+  },
+  "temperature": 0,
+  "reasoning_effort": "low",
+  "max_tokens": 8192,
+  "max_attempts": 3,
+  "workers_per_model": 3,
+  "order": [
+    59,
+    61,
+    62
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "sha256": {
+    "inputs.jsonl": "5a360c3a5b1477a8be3b2434784978914614d0b20872fea5b6633d68e1dc0f9f"
+  }
+}

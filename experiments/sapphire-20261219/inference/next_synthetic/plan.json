@@ -1,0 +1,73 @@
+{
+  "seed": 20261219,
+  "family_order": [
+    "V097",
+    "V017",
+    "V030",
+    "V026"
+  ],
+  "excluded_holdout": [
+    "V015",
+    "V020",
+    "V022",
+    "V023",
+    "V024",
+    "V037",
+    "V039",
+    "V045",
+    "V046",
+    "V048",
+    "V050",
+    "V059",
+    "V062",
+    "V070",
+    "V072",
+    "V076",
+    "V079",
+    "V084",
+    "V091",
+    "V098"
+  ],
+  "excluded_hist": [
+    "V000",
+    "V015",
+    "V021",
+    "V029",
+    "V051",
+    "V053",
+    "V056",
+    "V086"
+  ],
+  "eligible": 73,
+  "modes": [
+    "full_0",
+    "full_1",
+    "group_1",
+    "project",
+    "project_neutral"
+  ],
+  "requests": 80,
+  "stage1_requests": 40,
+  "source": {
+    "inputs.jsonl": "6ad44bcfd1d7cd003d3128ec202125bddab5d80a211eab276fdd632ced9c4e5b",
+    "private_key.jsonl": "847f56878400a4f8c12162afc4679697020497486ae075b9a24dcacd4678254e"
+  },
+  "tokens_no_chat": {
+    "joint_full_0": 1823,
+    "joint_full_1": 1823,
+    "joint_group_1": 1823,
+    "joint_project": 1343,
+    "joint_project_neutral": 1823,
+    "split_full_0": 5629,
+    "split_full_1": 5629,
+    "split_group_1": 5629,
+    "split_project": 4029,
+    "split_project_neutral": 5629
+  },
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "sha256": {
+    "inputs.jsonl": "53eaeebbdfab914aaca7115cec3ebe10d5d207574cf7e60f61670fc168edeb1c",
+    "private_key.jsonl": "67ed5ef62e12a1fc00621d35ec9a47ba4c22122c5af157ef23333d74b59fb492"
+  },
+  "code_sha256": "1b0c2abf7a55a75fcd11c495bf9659fea2f1428d23ce37a642d65cc19a13b2fe"
+}
