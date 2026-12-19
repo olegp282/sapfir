@@ -853,9 +853,12 @@ The next step is to reopen the selection-pilot archive, score grouping and the d
 
 \subsection*{Reproducibility materials}
 The public code repository for this project is \url{https://github.com/olegp282/sapfir}.
-At the time of this draft that GitHub repository was empty.
-The paths below refer to the working materials used to write this draft, not to files already present on GitHub.
-Code, data and logs live in this working tree until they are uploaded.
+That repository holds this draft, the generators, the stand, the scored answer files named below, and the VersionQA-Legal markdown corpus, questions and licence files used here.
+ConditionalQA raw files are not stored in that repository.
+They are downloaded by \path{scripts/fetch_sources.py} for local checks.
+The VersionQA-Legal parquet files from the pinned Hugging Face revision are restored by the same script.
+The stand scripts read the markdown corpus and the CSV questions.
+Third-party paper PDFs were checked locally and are not stored in that repository.
 Rebuild the stand with \path{scripts/generate_synthetic.py}, \path{scripts/prepare_stand.py} and \path{scripts/mine_versionqa.py}.
 Independent checks are \path{scripts/verify_stand.py} and \path{scripts/score_run.py}.
 Synthetic seed: 2209.
@@ -874,7 +877,8 @@ The 1.5B mechanism answers are in \path{experiments/outside-1.5b/}.
 Selection-pilot seed: 2209.
 Outside-match seed: 19012209.
 Mechanism-pilot seed: 29122026.
-Downloaded related papers are in \path{related-work/papers/}.
+Related-work notes are in \path{related-work/}.
+The paper PDFs used for citation checks were downloaded locally and are not stored in the public repository.
 The working machine for this draft has no NVIDIA GPU.
 The scored runs were executed on Tesla T4 cards.
 \end{document}
