@@ -1,0 +1,64 @@
+{
+  "version": "hard-v4",
+  "seed": 20261219,
+  "python": "3.14.5",
+  "families": 100,
+  "pairs_per_arm": 100,
+  "modes": [
+    "full_0",
+    "full_1",
+    "full_3",
+    "group_0",
+    "group_1",
+    "group_3",
+    "project",
+    "project_neutral"
+  ],
+  "logical_rows": 1600,
+  "unique_prompts": 1600,
+  "objects_per_context": [
+    48,
+    20
+  ],
+  "queried": 3,
+  "decoys": 2,
+  "chars_bytes": {
+    "full_0": [
+      7774,
+      8198
+    ],
+    "group_0": [
+      7774,
+      8198
+    ],
+    "project": [
+      5674,
+      6098
+    ],
+    "project_neutral": [
+      7774,
+      8198
+    ],
+    "full_1": [
+      7774,
+      8198
+    ],
+    "group_1": [
+      7774,
+      8198
+    ],
+    "full_3": [
+      7774,
+      8198
+    ],
+    "group_3": [
+      7774,
+      8198
+    ]
+  },
+  "sha256": {
+    "harder_v4.py": "c1962c5a0f62e3055cd235bb819243f480f8c375487c0687551c53ea08937864",
+    "inputs.jsonl": "6ad44bcfd1d7cd003d3128ec202125bddab5d80a211eab276fdd632ced9c4e5b",
+    "private_key.jsonl": "847f56878400a4f8c12162afc4679697020497486ae075b9a24dcacd4678254e"
+  }
+}

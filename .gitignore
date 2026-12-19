@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+.cursor/
+.claude/
+stand.zip
+source/ConditionalQA/*
+!source/ConditionalQA/README.md
+related-work/papers/

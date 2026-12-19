@@ -1,0 +1,322 @@
+[
+  {
+    "item_id": "v00-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(b)if the payee is an employer, any amount that the payee is required to deduct from the PAYE income of employees for a tax year is an excluded debt until the tax year has ended."
+    ]
+  },
+  {
+    "item_id": "v00-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v01-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(2)The following references are to be read in accordance with section 66 (meaning of “employment” and related expressions) as modified by sub-paragraph (3)—"
+    ]
+  },
+  {
+    "item_id": "v01-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v02-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(b)trustees holding shares on behalf of persons who acquired their beneficial interests in the shares as mentioned in paragraph (a), or"
+    ]
+  },
+  {
+    "item_id": "v02-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v03-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(4)The Commissioners hearing the application must hear and determine it in the same way as an appeal."
+    ]
+  },
+  {
+    "item_id": "v03-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v04-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(b)“control” shall be construed in accordance with sections 450 and 451 of the Corporation Tax Act 2010; and"
+    ]
+  },
+  {
+    "item_id": "v04-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v05-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(a)the period of three years beginning with the day after the effective date of the transaction concerned, or"
+    ]
+  },
+  {
+    "item_id": "v05-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v06-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(9)Case G does not apply where the amount paid, or liable to be paid, is tax which has been charged contrary to EU law."
+    ]
+  },
+  {
+    "item_id": "v06-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v07-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(2)On and after that date the plan is to be treated as a share incentive plan (or “SIP”) approved by the Inland Revenue under Schedule 2 to this Act."
+    ]
+  },
+  {
+    "item_id": "v07-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v08-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(a)if no representations were made under section 222 of that Act in respect of the notice, on or before the last day of the period of 90 days beginning with the day the notice is given, and"
+    ]
+  },
+  {
+    "item_id": "v08-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v09-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(b)any appeal is to be made within the period of 30 days beginning with the conclusion date."
+    ]
+  },
+  {
+    "item_id": "v09-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v10-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(b)neither R, nor any person who is a partner of R throughout that week, is liable for a charge to income tax in respect of that amount under section 681B, and"
+    ]
+  },
+  {
+    "item_id": "v10-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v11-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(2)In the application of this Act to Scotland, “assignment” means an assignation."
+    ]
+  },
+  {
+    "item_id": "v11-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v12-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(6)For relief from capital gains tax where the amount of the deduction allowed under this section exceeds total income, see section 263ZA of TCGA 1992."
+    ]
+  },
+  {
+    "item_id": "v12-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v13-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(i)the parent company of the company carrying on the trade, or (ii)a qualifying subsidiary of that parent company."
+    ]
+  },
+  {
+    "item_id": "v13-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v14-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(3)For the purposes of this section, a decision that has legal effects as regards an individual is to be regarded as significantly affecting the individual."
+    ]
+  },
+  {
+    "item_id": "v14-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v15-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(a)there is a Community obligation of the United Kingdom which a Minister of the Crown thinks relates to the subject matter of the Equality Acts,"
+    ]
+  },
+  {
+    "item_id": "v15-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v16-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(c)HMRC give notice to the company specifying the period in respect of which the penalty is payable. (The company may be liable for more than one penalty under this sub-paragraph.)"
+    ]
+  },
+  {
+    "item_id": "v16-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v17-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(b)has failed, or is failing, to comply with an obligation under Article 42 or 43 of the GDPR (certification of controllers and processors), or"
+    ]
+  },
+  {
+    "item_id": "v17-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v18-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(a)the shares to which they relate must meet the conditions in paragraphs 16 to 20 (types of share that may be used),"
+    ]
+  },
+  {
+    "item_id": "v18-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  },
+  {
+    "item_id": "v19-no",
+    "gold": "no",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": [
+      "(a)a matter in respect of which functions are exercisable by the Welsh Ministers, the First Minister for Wales or the Counsel General to the Welsh Assembly Government, or"
+    ]
+  },
+  {
+    "item_id": "v19-yes",
+    "gold": "yes",
+    "project_keeps_query_version_only": true,
+    "dropped_conditions_that_were_in_query_version": [],
+    "conditions_absent_from_project": []
+  }
+]

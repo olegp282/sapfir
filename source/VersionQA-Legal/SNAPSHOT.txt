@@ -1,0 +1,6 @@
+dataset: VersionRAG/VersionQA-Legal
+url: https://huggingface.co/datasets/VersionRAG/VersionQA-Legal
+revision: 6490cd770a69ddb451fed57a7cddf8ada9824f16
+files: 368
+corpus_markdown: 355
+questions: 547

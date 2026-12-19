@@ -1,0 +1,34 @@
+{
+  "source": "synthetic",
+  "seed": 2209,
+  "n_pairs": 100,
+  "n_questions": 200,
+  "modes": [
+    "full",
+    "docfilter",
+    "group",
+    "project"
+  ],
+  "mode_names": {
+    "full": "исходный показ полного гиперграфа",
+    "docfilter": "фильтр документов",
+    "group": "группировка по метаданным без отбора",
+    "project": "проекция допустимых гиперрёбер с группировкой"
+  },
+  "n_tasks": 800,
+  "unique_prompts": 800,
+  "mode_identity": {
+    "full==docfilter": "0/200",
+    "full==group": "0/200",
+    "group==project": "0/200",
+    "docfilter==project": "0/200"
+  },
+  "capability_item_ids": [
+    "p00-yes",
+    "p01-yes",
+    "p00-no",
+    "p01-no"
+  ],
+  "capability_mode": "group",
+  "note": "Стенд показывает заранее собранные гиперрёбра. Полный конвейер HyperGraphRAG здесь не запускается. Проекция фильтрует только допустимые залы из вопроса и не пересекает признаки."
+}

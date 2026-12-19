@@ -1,0 +1,3802 @@
+[
+  {
+    "item_id": "p00-no",
+    "gold": "no",
+    "project_sources": [
+      "Берёза",
+      "Кедр",
+      "Липа",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p00-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Берёза",
+      "Кедр",
+      "Липа",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p01-no",
+    "gold": "no",
+    "project_sources": [
+      "Берёза",
+      "Бета",
+      "Дельта",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p01-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Берёза",
+      "Бета",
+      "Дельта",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p02-no",
+    "gold": "no",
+    "project_sources": [
+      "Бета",
+      "Запад",
+      "Юг",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p02-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Бета",
+      "Запад",
+      "Юг",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p03-no",
+    "gold": "no",
+    "project_sources": [
+      "Восток",
+      "Клён",
+      "Тополь",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p03-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Восток",
+      "Клён",
+      "Тополь",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p04-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Восток",
+      "Юг",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p04-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Восток",
+      "Юг",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p05-no",
+    "gold": "no",
+    "project_sources": [
+      "Бета",
+      "Восток",
+      "Ока",
+      "Сосна"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p05-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Бета",
+      "Восток",
+      "Ока",
+      "Сосна"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p06-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Бета",
+      "Дуб",
+      "Сосна"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p06-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Бета",
+      "Дуб",
+      "Сосна"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p07-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Волга",
+      "Клён",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p07-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Волга",
+      "Клён",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p08-no",
+    "gold": "no",
+    "project_sources": [
+      "Вега",
+      "Гамма",
+      "Запад",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p08-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Вега",
+      "Гамма",
+      "Запад",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p09-no",
+    "gold": "no",
+    "project_sources": [
+      "Волга",
+      "Кама",
+      "Нева",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p09-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Волга",
+      "Кама",
+      "Нева",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p10-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Волга",
+      "Ока",
+      "Сосна"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p10-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Волга",
+      "Ока",
+      "Сосна"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p11-no",
+    "gold": "no",
+    "project_sources": [
+      "Волга",
+      "Липа",
+      "Орион",
+      "Сосна"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p11-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Волга",
+      "Липа",
+      "Орион",
+      "Сосна"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p12-no",
+    "gold": "no",
+    "project_sources": [
+      "Бета",
+      "Вега",
+      "Липа",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p12-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Бета",
+      "Вега",
+      "Липа",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p13-no",
+    "gold": "no",
+    "project_sources": [
+      "Кедр",
+      "Север",
+      "Сосна",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p13-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Кедр",
+      "Север",
+      "Сосна",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p14-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Берёза",
+      "Бета",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p14-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Берёза",
+      "Бета",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p15-no",
+    "gold": "no",
+    "project_sources": [
+      "Вега",
+      "Запад",
+      "Клён",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p15-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Вега",
+      "Запад",
+      "Клён",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p16-no",
+    "gold": "no",
+    "project_sources": [
+      "Бета",
+      "Запад",
+      "Липа",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p16-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Бета",
+      "Запад",
+      "Липа",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p17-no",
+    "gold": "no",
+    "project_sources": [
+      "Восток",
+      "Дельта",
+      "Дуб",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p17-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Восток",
+      "Дельта",
+      "Дуб",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p18-no",
+    "gold": "no",
+    "project_sources": [
+      "Гамма",
+      "Дуб",
+      "Запад",
+      "Кедр"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p18-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Гамма",
+      "Дуб",
+      "Запад",
+      "Кедр"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p19-no",
+    "gold": "no",
+    "project_sources": [
+      "Дуб",
+      "Ока",
+      "Юг",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p19-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Дуб",
+      "Ока",
+      "Юг",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p20-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Вега",
+      "Сосна",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p20-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Вега",
+      "Сосна",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p21-no",
+    "gold": "no",
+    "project_sources": [
+      "Вега",
+      "Восток",
+      "Гамма",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p21-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Вега",
+      "Восток",
+      "Гамма",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p22-no",
+    "gold": "no",
+    "project_sources": [
+      "Гамма",
+      "Дельта",
+      "Кедр",
+      "Клён"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p22-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Гамма",
+      "Дельта",
+      "Кедр",
+      "Клён"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p23-no",
+    "gold": "no",
+    "project_sources": [
+      "Волга",
+      "Ока",
+      "Орион",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p23-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Волга",
+      "Ока",
+      "Орион",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p24-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Бета",
+      "Волга",
+      "Кедр"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p24-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Бета",
+      "Волга",
+      "Кедр"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p25-no",
+    "gold": "no",
+    "project_sources": [
+      "Восток",
+      "Дуб",
+      "Кедр",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p25-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Восток",
+      "Дуб",
+      "Кедр",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p26-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Гамма",
+      "Клён",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p26-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Гамма",
+      "Клён",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p27-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Вега",
+      "Восток",
+      "Кама"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p27-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Вега",
+      "Восток",
+      "Кама"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p28-no",
+    "gold": "no",
+    "project_sources": [
+      "Кедр",
+      "Сириус",
+      "Сосна",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p28-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Кедр",
+      "Сириус",
+      "Сосна",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p29-no",
+    "gold": "no",
+    "project_sources": [
+      "Бета",
+      "Кама",
+      "Клён",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p29-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Бета",
+      "Кама",
+      "Клён",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p30-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Вега",
+      "Орион",
+      "Сосна"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p30-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Вега",
+      "Орион",
+      "Сосна"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p31-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Орион",
+      "Юг",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p31-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Орион",
+      "Юг",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p32-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Кама",
+      "Кедр",
+      "Липа"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p32-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Кама",
+      "Кедр",
+      "Липа"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p33-no",
+    "gold": "no",
+    "project_sources": [
+      "Дельта",
+      "Запад",
+      "Орион",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p33-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Дельта",
+      "Запад",
+      "Орион",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p34-no",
+    "gold": "no",
+    "project_sources": [
+      "Вега",
+      "Кедр",
+      "Клён",
+      "Нева"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p34-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Вега",
+      "Кедр",
+      "Клён",
+      "Нева"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p35-no",
+    "gold": "no",
+    "project_sources": [
+      "Восток",
+      "Дельта",
+      "Запад",
+      "Липа"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p35-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Восток",
+      "Дельта",
+      "Запад",
+      "Липа"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p36-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Бета",
+      "Клён",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p36-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Бета",
+      "Клён",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p37-no",
+    "gold": "no",
+    "project_sources": [
+      "Восток",
+      "Дельта",
+      "Нева",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p37-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Восток",
+      "Дельта",
+      "Нева",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p38-no",
+    "gold": "no",
+    "project_sources": [
+      "Дуб",
+      "Запад",
+      "Орион",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p38-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Дуб",
+      "Запад",
+      "Орион",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p39-no",
+    "gold": "no",
+    "project_sources": [
+      "Восток",
+      "Запад",
+      "Север",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p39-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Восток",
+      "Запад",
+      "Север",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p40-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Вега",
+      "Гамма",
+      "Нева"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p40-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Вега",
+      "Гамма",
+      "Нева"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p41-no",
+    "gold": "no",
+    "project_sources": [
+      "Дуб",
+      "Ока",
+      "Орион",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p41-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Дуб",
+      "Ока",
+      "Орион",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p42-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Берёза",
+      "Орион",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p42-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Берёза",
+      "Орион",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p43-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Вега",
+      "Гамма",
+      "Липа"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p43-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Вега",
+      "Гамма",
+      "Липа"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p44-no",
+    "gold": "no",
+    "project_sources": [
+      "Дельта",
+      "Кама",
+      "Липа",
+      "Нева"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p44-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Дельта",
+      "Кама",
+      "Липа",
+      "Нева"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p45-no",
+    "gold": "no",
+    "project_sources": [
+      "Волга",
+      "Кама",
+      "Сириус",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p45-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Волга",
+      "Кама",
+      "Сириус",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p46-no",
+    "gold": "no",
+    "project_sources": [
+      "Дельта",
+      "Запад",
+      "Ока",
+      "Сосна"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p46-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Дельта",
+      "Запад",
+      "Ока",
+      "Сосна"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p47-no",
+    "gold": "no",
+    "project_sources": [
+      "Запад",
+      "Нева",
+      "Север",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p47-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Запад",
+      "Нева",
+      "Север",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p48-no",
+    "gold": "no",
+    "project_sources": [
+      "Запад",
+      "Кедр",
+      "Ока",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p48-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Запад",
+      "Кедр",
+      "Ока",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p49-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Гамма",
+      "Сириус",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p49-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Гамма",
+      "Сириус",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p50-no",
+    "gold": "no",
+    "project_sources": [
+      "Восток",
+      "Гамма",
+      "Дельта",
+      "Клён"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p50-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Восток",
+      "Гамма",
+      "Дельта",
+      "Клён"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p51-no",
+    "gold": "no",
+    "project_sources": [
+      "Берёза",
+      "Запад",
+      "Кама",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p51-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Берёза",
+      "Запад",
+      "Кама",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p52-no",
+    "gold": "no",
+    "project_sources": [
+      "Берёза",
+      "Запад",
+      "Нева",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p52-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Берёза",
+      "Запад",
+      "Нева",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p53-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Вега",
+      "Волга",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p53-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Вега",
+      "Волга",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p54-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Берёза",
+      "Дельта",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p54-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Берёза",
+      "Дельта",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p55-no",
+    "gold": "no",
+    "project_sources": [
+      "Вега",
+      "Кама",
+      "Клён",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p55-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Вега",
+      "Кама",
+      "Клён",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p56-no",
+    "gold": "no",
+    "project_sources": [
+      "Берёза",
+      "Липа",
+      "Сириус",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p56-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Берёза",
+      "Липа",
+      "Сириус",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p57-no",
+    "gold": "no",
+    "project_sources": [
+      "Восток",
+      "Дельта",
+      "Клён",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p57-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Восток",
+      "Дельта",
+      "Клён",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p58-no",
+    "gold": "no",
+    "project_sources": [
+      "Волга",
+      "Дельта",
+      "Сириус",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p58-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Волга",
+      "Дельта",
+      "Сириус",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p59-no",
+    "gold": "no",
+    "project_sources": [
+      "Дуб",
+      "Нева",
+      "Тополь",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p59-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Дуб",
+      "Нева",
+      "Тополь",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p60-no",
+    "gold": "no",
+    "project_sources": [
+      "Берёза",
+      "Бета",
+      "Запад",
+      "Нева"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p60-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Берёза",
+      "Бета",
+      "Запад",
+      "Нева"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p61-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Альфа",
+      "Берёза",
+      "Вега"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p61-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Альфа",
+      "Берёза",
+      "Вега"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p62-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Берёза",
+      "Вега",
+      "Кедр"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p62-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Берёза",
+      "Вега",
+      "Кедр"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p63-no",
+    "gold": "no",
+    "project_sources": [
+      "Бета",
+      "Вега",
+      "Кедр",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p63-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Бета",
+      "Вега",
+      "Кедр",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p64-no",
+    "gold": "no",
+    "project_sources": [
+      "Берёза",
+      "Клён",
+      "Ока",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p64-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Берёза",
+      "Клён",
+      "Ока",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p65-no",
+    "gold": "no",
+    "project_sources": [
+      "Вега",
+      "Кама",
+      "Ока",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p65-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Вега",
+      "Кама",
+      "Ока",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p66-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Клён",
+      "Ока",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p66-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Клён",
+      "Ока",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p67-no",
+    "gold": "no",
+    "project_sources": [
+      "Запад",
+      "Кама",
+      "Кедр",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p67-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Запад",
+      "Кама",
+      "Кедр",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p68-no",
+    "gold": "no",
+    "project_sources": [
+      "Вега",
+      "Восток",
+      "Нева",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p68-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Вега",
+      "Восток",
+      "Нева",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p69-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Волга",
+      "Дуб",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p69-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Волга",
+      "Дуб",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p70-no",
+    "gold": "no",
+    "project_sources": [
+      "Восток",
+      "Клён",
+      "Нева",
+      "Ока"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p70-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Восток",
+      "Клён",
+      "Нева",
+      "Ока"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p71-no",
+    "gold": "no",
+    "project_sources": [
+      "Бета",
+      "Гамма",
+      "Клён",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p71-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Бета",
+      "Гамма",
+      "Клён",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p72-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Гамма",
+      "Дуб",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p72-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Гамма",
+      "Дуб",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p73-no",
+    "gold": "no",
+    "project_sources": [
+      "Запад",
+      "Кедр",
+      "Ока",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p73-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Запад",
+      "Кедр",
+      "Ока",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p74-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Кама",
+      "Нева",
+      "Ока"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p74-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Кама",
+      "Нева",
+      "Ока"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p75-no",
+    "gold": "no",
+    "project_sources": [
+      "Бета",
+      "Дуб",
+      "Нева",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p75-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Бета",
+      "Дуб",
+      "Нева",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p76-no",
+    "gold": "no",
+    "project_sources": [
+      "Бета",
+      "Гамма",
+      "Сосна",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p76-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Бета",
+      "Гамма",
+      "Сосна",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p77-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Восток",
+      "Кедр",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p77-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Восток",
+      "Кедр",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p78-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Восток",
+      "Кама",
+      "Кедр"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p78-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Восток",
+      "Кама",
+      "Кедр"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p79-no",
+    "gold": "no",
+    "project_sources": [
+      "Восток",
+      "Дуб",
+      "Кама",
+      "Нева"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p79-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Восток",
+      "Дуб",
+      "Кама",
+      "Нева"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p80-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Липа",
+      "Орион",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p80-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Липа",
+      "Орион",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p81-no",
+    "gold": "no",
+    "project_sources": [
+      "Волга",
+      "Восток",
+      "Сосна",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p81-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Волга",
+      "Восток",
+      "Сосна",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p82-no",
+    "gold": "no",
+    "project_sources": [
+      "Дельта",
+      "Запад",
+      "Кама",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p82-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Дельта",
+      "Запад",
+      "Кама",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p83-no",
+    "gold": "no",
+    "project_sources": [
+      "Берёза",
+      "Бета",
+      "Дельта",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p83-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Берёза",
+      "Бета",
+      "Дельта",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p84-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Берёза",
+      "Запад",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p84-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Берёза",
+      "Запад",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p85-no",
+    "gold": "no",
+    "project_sources": [
+      "Альтаир",
+      "Восток",
+      "Ока",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p85-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альтаир",
+      "Восток",
+      "Ока",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p86-no",
+    "gold": "no",
+    "project_sources": [
+      "Восток",
+      "Дуб",
+      "Липа",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p86-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Восток",
+      "Дуб",
+      "Липа",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p87-no",
+    "gold": "no",
+    "project_sources": [
+      "Вега",
+      "Дельта",
+      "Сириус",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p87-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Вега",
+      "Дельта",
+      "Сириус",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p88-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Бета",
+      "Кедр",
+      "Ока"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p88-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Бета",
+      "Кедр",
+      "Ока"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p89-no",
+    "gold": "no",
+    "project_sources": [
+      "Бета",
+      "Дуб",
+      "Липа",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p89-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Бета",
+      "Дуб",
+      "Липа",
+      "Север"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p90-no",
+    "gold": "no",
+    "project_sources": [
+      "Волга",
+      "Запад",
+      "Липа",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p90-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Волга",
+      "Запад",
+      "Липа",
+      "Орион"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p91-no",
+    "gold": "no",
+    "project_sources": [
+      "Берёза",
+      "Волга",
+      "Восток",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p91-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Берёза",
+      "Волга",
+      "Восток",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p92-no",
+    "gold": "no",
+    "project_sources": [
+      "Альфа",
+      "Клён",
+      "Север",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p92-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Альфа",
+      "Клён",
+      "Север",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p93-no",
+    "gold": "no",
+    "project_sources": [
+      "Гамма",
+      "Кама",
+      "Тополь",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p93-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Гамма",
+      "Кама",
+      "Тополь",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p94-no",
+    "gold": "no",
+    "project_sources": [
+      "Берёза",
+      "Вега",
+      "Клён",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p94-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Берёза",
+      "Вега",
+      "Клён",
+      "Ясень"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p95-no",
+    "gold": "no",
+    "project_sources": [
+      "Бета",
+      "Клён",
+      "Нева",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p95-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Бета",
+      "Клён",
+      "Нева",
+      "Сириус"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p96-no",
+    "gold": "no",
+    "project_sources": [
+      "Гамма",
+      "Дуб",
+      "Ока",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p96-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Гамма",
+      "Дуб",
+      "Ока",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p97-no",
+    "gold": "no",
+    "project_sources": [
+      "Дельта",
+      "Клён",
+      "Орион",
+      "Сосна"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p97-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Дельта",
+      "Клён",
+      "Орион",
+      "Сосна"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p98-no",
+    "gold": "no",
+    "project_sources": [
+      "Дельта",
+      "Нева",
+      "Тополь",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p98-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Дельта",
+      "Нева",
+      "Тополь",
+      "Юг"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p99-no",
+    "gold": "no",
+    "project_sources": [
+      "Гамма",
+      "Север",
+      "Сосна",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  },
+  {
+    "item_id": "p99-yes",
+    "gold": "yes",
+    "project_sources": [
+      "Гамма",
+      "Север",
+      "Сосна",
+      "Тополь"
+    ],
+    "project_equals_allowed": true,
+    "dropped_queried_facts": [],
+    "project_solves_by_intersection": false,
+    "n_edges": {
+      "full": 6,
+      "docfilter": 4,
+      "group": 6,
+      "project": 4
+    }
+  }
+]

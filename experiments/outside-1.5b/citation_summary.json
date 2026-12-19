@@ -1,0 +1,214 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "files": 72,
+  "planned": 72,
+  "sha256": {
+    "pilot_inputs.jsonl": "6900e92b49249045e5332b88ec2a9c28e226d7fa44daea37ea9f5b8fa73524ab",
+    "pilot_private_map.jsonl": "7dbec91cee79a3d66dcd26d964bb02113aff188f786f0b4e673cd3571b33494a",
+    "tiny-1.5B.jsonl": "eafa727f91040ea8755d46a79f81ffb19ac98614def4fb10a02a13fecd8ff4cb"
+  },
+  "groups": {
+    "full_0/no": {
+      "n": 12,
+      "recognized": 12,
+      "labels": {
+        "no": 12
+      },
+      "status": {
+        "verified": 12
+      },
+      "schema_valid": 12,
+      "correct_label": 12,
+      "verified": 12,
+      "false_positives": 0,
+      "unverified_yes": 0,
+      "yes_id_flags": {},
+      "diagnostic_labels": {},
+      "diagnostic_false_positives": 0,
+      "diagnostic_yes_id_flags": {}
+    },
+    "full_0/yes": {
+      "n": 12,
+      "recognized": 12,
+      "labels": {
+        "no": 12
+      },
+      "status": {
+        "false_negative": 12
+      },
+      "schema_valid": 12,
+      "correct_label": 0,
+      "verified": 0,
+      "false_positives": 0,
+      "unverified_yes": 0,
+      "yes_id_flags": {},
+      "diagnostic_labels": {},
+      "diagnostic_false_positives": 0,
+      "diagnostic_yes_id_flags": {}
+    },
+    "full_1/no": {
+      "n": 12,
+      "recognized": 12,
+      "labels": {
+        "no": 12
+      },
+      "status": {
+        "verified": 12
+      },
+      "schema_valid": 12,
+      "correct_label": 12,
+      "verified": 12,
+      "false_positives": 0,
+      "unverified_yes": 0,
+      "yes_id_flags": {},
+      "diagnostic_labels": {},
+      "diagnostic_false_positives": 0,
+      "diagnostic_yes_id_flags": {}
+    },
+    "full_1/yes": {
+      "n": 12,
+      "recognized": 12,
+      "labels": {
+        "no": 12
+      },
+      "status": {
+        "false_negative": 12
+      },
+      "schema_valid": 12,
+      "correct_label": 0,
+      "verified": 0,
+      "false_positives": 0,
+      "unverified_yes": 0,
+      "yes_id_flags": {},
+      "diagnostic_labels": {},
+      "diagnostic_false_positives": 0,
+      "diagnostic_yes_id_flags": {}
+    },
+    "projected/no": {
+      "n": 12,
+      "recognized": 12,
+      "labels": {
+        "no": 11,
+        "yes": 1
+      },
+      "status": {
+        "verified": 11,
+        "false_positive": 1
+      },
+      "schema_valid": 12,
+      "correct_label": 11,
+      "verified": 11,
+      "false_positives": 1,
+      "unverified_yes": 1,
+      "yes_id_flags": {
+        "unknown_ids": 1,
+        "malformed_ids": 1,
+        "wrong_count": 1,
+        "incomplete_support": 1
+      },
+      "diagnostic_labels": {},
+      "diagnostic_false_positives": 0,
+      "diagnostic_yes_id_flags": {}
+    },
+    "projected/yes": {
+      "n": 12,
+      "recognized": 12,
+      "labels": {
+        "no": 11,
+        "yes": 1
+      },
+      "status": {
+        "false_negative": 11,
+        "wrong_evidence": 1
+      },
+      "schema_valid": 12,
+      "correct_label": 1,
+      "verified": 0,
+      "false_positives": 0,
+      "unverified_yes": 1,
+      "yes_id_flags": {
+        "unknown_ids": 1,
+        "malformed_ids": 1,
+        "wrong_count": 1,
+        "incomplete_support": 1,
+        "missing_gold_ids": 1,
+        "extra_ids": 1
+      },
+      "diagnostic_labels": {},
+      "diagnostic_false_positives": 0,
+      "diagnostic_yes_id_flags": {}
+    }
+  },
+  "arms": {
+    "full_0": {
+      "n": 24,
+      "recognized": 24,
+      "labels": {
+        "no": 24
+      },
+      "status": {
+        "false_negative": 12,
+        "verified": 12
+      },
+      "schema_valid": 24,
+      "correct_label": 12,
+      "verified": 12,
+      "false_positives": 0,
+      "unverified_yes": 0,
+      "yes_id_flags": {},
+      "diagnostic_labels": {},
+      "diagnostic_false_positives": 0,
+      "diagnostic_yes_id_flags": {}
+    },
+    "full_1": {
+      "n": 24,
+      "recognized": 24,
+      "labels": {
+        "no": 24
+      },
+      "status": {
+        "verified": 12,
+        "false_negative": 12
+      },
+      "schema_valid": 24,
+      "correct_label": 12,
+      "verified": 12,
+      "false_positives": 0,
+      "unverified_yes": 0,
+      "yes_id_flags": {},
+      "diagnostic_labels": {},
+      "diagnostic_false_positives": 0,
+      "diagnostic_yes_id_flags": {}
+    },
+    "projected": {
+      "n": 24,
+      "recognized": 24,
+      "labels": {
+        "no": 22,
+        "yes": 2
+      },
+      "status": {
+        "verified": 11,
+        "false_negative": 11,
+        "wrong_evidence": 1,
+        "false_positive": 1
+      },
+      "schema_valid": 24,
+      "correct_label": 12,
+      "verified": 11,
+      "false_positives": 1,
+      "unverified_yes": 2,
+      "yes_id_flags": {
+        "unknown_ids": 2,
+        "malformed_ids": 2,
+        "wrong_count": 2,
+        "incomplete_support": 2,
+        "missing_gold_ids": 1,
+        "extra_ids": 1
+      },
+      "diagnostic_labels": {},
+      "diagnostic_false_positives": 0,
+      "diagnostic_yes_id_flags": {}
+    }
+  }
+}

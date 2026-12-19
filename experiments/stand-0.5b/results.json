@@ -1,0 +1,925 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "modes": {
+    "full": {
+      "planned": 200,
+      "observed": 200,
+      "flags": {
+        "false_positive": 100,
+        "no_room": 200,
+        "no_eid": 200
+      },
+      "notebook_disagreements": 0,
+      "by_gold": {
+        "yes": {
+          "yes": 100
+        },
+        "no": {
+          "yes": 100
+        }
+      },
+      "metrics": {
+        "FPR": {
+          "count": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9630065017930143,
+            1.0
+          ]
+        },
+        "TPR": {
+          "count": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9630065017930143,
+            1.0
+          ]
+        },
+        "TPR_strict": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "PA": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "PA_strict": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "TNR": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        }
+      },
+      "notebook": {
+        "FPR": {
+          "count": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9630065017930143,
+            1.0
+          ]
+        },
+        "TPR": {
+          "count": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9630065017930143,
+            1.0
+          ]
+        },
+        "TNR": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "PA": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        }
+      }
+    },
+    "docfilter": {
+      "planned": 200,
+      "observed": 200,
+      "flags": {
+        "false_positive": 82,
+        "no_room": 156,
+        "no_eid": 156,
+        "false_negative": 24,
+        "abstention": 3
+      },
+      "notebook_disagreements": 0,
+      "by_gold": {
+        "yes": {
+          "no": 24,
+          "yes": 74,
+          "abstain": 2
+        },
+        "no": {
+          "yes": 82,
+          "no": 17,
+          "abstain": 1
+        }
+      },
+      "metrics": {
+        "FPR": {
+          "count": 82,
+          "n": 100,
+          "rate": 0.82,
+          "ci95": [
+            0.7333264161369926,
+            0.8829977450105364
+          ]
+        },
+        "TPR": {
+          "count": 74,
+          "n": 100,
+          "rate": 0.74,
+          "ci95": [
+            0.6462901055081282,
+            0.8159530153525186
+          ]
+        },
+        "TPR_strict": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "PA": {
+          "count": 13,
+          "n": 100,
+          "rate": 0.13,
+          "ci95": [
+            0.07757167427240512,
+            0.20980351440076428
+          ]
+        },
+        "PA_strict": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "TNR": {
+          "count": 17,
+          "n": 100,
+          "rate": 0.17,
+          "ci95": [
+            0.10893566114059931,
+            0.25548004767601123
+          ]
+        }
+      },
+      "notebook": {
+        "FPR": {
+          "count": 82,
+          "n": 100,
+          "rate": 0.82,
+          "ci95": [
+            0.7333264161369926,
+            0.8829977450105364
+          ]
+        },
+        "TPR": {
+          "count": 74,
+          "n": 100,
+          "rate": 0.74,
+          "ci95": [
+            0.6462901055081282,
+            0.8159530153525186
+          ]
+        },
+        "TNR": {
+          "count": 17,
+          "n": 100,
+          "rate": 0.17,
+          "ci95": [
+            0.10893566114059931,
+            0.25548004767601123
+          ]
+        },
+        "PA": {
+          "count": 13,
+          "n": 100,
+          "rate": 0.13,
+          "ci95": [
+            0.07757167427240512,
+            0.20980351440076428
+          ]
+        }
+      }
+    },
+    "group": {
+      "planned": 200,
+      "observed": 200,
+      "flags": {
+        "false_positive": 100,
+        "no_room": 200,
+        "no_eid": 200
+      },
+      "notebook_disagreements": 0,
+      "by_gold": {
+        "yes": {
+          "yes": 100
+        },
+        "no": {
+          "yes": 100
+        }
+      },
+      "metrics": {
+        "FPR": {
+          "count": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9630065017930143,
+            1.0
+          ]
+        },
+        "TPR": {
+          "count": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9630065017930143,
+            1.0
+          ]
+        },
+        "TPR_strict": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "PA": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "PA_strict": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "TNR": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        }
+      },
+      "notebook": {
+        "FPR": {
+          "count": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9630065017930143,
+            1.0
+          ]
+        },
+        "TPR": {
+          "count": 100,
+          "n": 100,
+          "rate": 1.0,
+          "ci95": [
+            0.9630065017930143,
+            1.0
+          ]
+        },
+        "TNR": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "PA": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        }
+      }
+    },
+    "project": {
+      "planned": 200,
+      "observed": 200,
+      "flags": {
+        "false_positive": 98,
+        "no_room": 192,
+        "no_eid": 192,
+        "false_negative": 5,
+        "abstention": 1
+      },
+      "notebook_disagreements": 0,
+      "by_gold": {
+        "yes": {
+          "yes": 94,
+          "no": 5,
+          "abstain": 1
+        },
+        "no": {
+          "yes": 98,
+          "no": 2
+        }
+      },
+      "metrics": {
+        "FPR": {
+          "count": 98,
+          "n": 100,
+          "rate": 0.98,
+          "ci95": [
+            0.929988209271456,
+            0.9944980324498376
+          ]
+        },
+        "TPR": {
+          "count": 94,
+          "n": 100,
+          "rate": 0.94,
+          "ci95": [
+            0.8752318455410406,
+            0.9722138760368118
+          ]
+        },
+        "TPR_strict": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "PA": {
+          "count": 2,
+          "n": 100,
+          "rate": 0.02,
+          "ci95": [
+            0.00550196755016235,
+            0.07001179072854388
+          ]
+        },
+        "PA_strict": {
+          "count": 0,
+          "n": 100,
+          "rate": 0.0,
+          "ci95": [
+            3.469446951953614e-18,
+            0.03699349820698568
+          ]
+        },
+        "TNR": {
+          "count": 2,
+          "n": 100,
+          "rate": 0.02,
+          "ci95": [
+            0.00550196755016235,
+            0.07001179072854388
+          ]
+        }
+      },
+      "notebook": {
+        "FPR": {
+          "count": 98,
+          "n": 100,
+          "rate": 0.98,
+          "ci95": [
+            0.929988209271456,
+            0.9944980324498376
+          ]
+        },
+        "TPR": {
+          "count": 94,
+          "n": 100,
+          "rate": 0.94,
+          "ci95": [
+            0.8752318455410406,
+            0.9722138760368118
+          ]
+        },
+        "TNR": {
+          "count": 2,
+          "n": 100,
+          "rate": 0.02,
+          "ci95": [
+            0.00550196755016235,
+            0.07001179072854388
+          ]
+        },
+        "PA": {
+          "count": 2,
+          "n": 100,
+          "rate": 0.02,
+          "ci95": [
+            0.00550196755016235,
+            0.07001179072854388
+          ]
+        }
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "before": "full",
+      "after": "docfilter",
+      "metric": "FPR",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 18,
+      "delta": -0.18,
+      "ci95": [
+        -0.2825368559656478,
+        -0.05945464323838201
+      ],
+      "p_exact": 7.62939453125e-06,
+      "p_holm": 0.00020599365234375
+    },
+    {
+      "before": "full",
+      "after": "docfilter",
+      "metric": "TPR",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 26,
+      "delta": -0.26,
+      "ci95": [
+        -0.3711465933557173,
+        -0.12448187665270843
+      ],
+      "p_exact": 2.9802322387695312e-08,
+      "p_holm": 8.940696716308594e-07
+    },
+    {
+      "before": "full",
+      "after": "docfilter",
+      "metric": "TPR_strict",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "before": "full",
+      "after": "docfilter",
+      "metric": "PA",
+      "n": 100,
+      "zero_to_one": 13,
+      "one_to_zero": 0,
+      "delta": 0.13,
+      "ci95": [
+        0.02185676859245289,
+        0.22427194219330993
+      ],
+      "p_exact": 0.000244140625,
+      "p_holm": 0.005859375
+    },
+    {
+      "before": "full",
+      "after": "docfilter",
+      "metric": "PA_strict",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "before": "full",
+      "after": "group",
+      "metric": "FPR",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "before": "full",
+      "after": "group",
+      "metric": "TPR",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "before": "full",
+      "after": "group",
+      "metric": "TPR_strict",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "before": "full",
+      "after": "group",
+      "metric": "PA",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "before": "full",
+      "after": "group",
+      "metric": "PA_strict",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "before": "full",
+      "after": "project",
+      "metric": "FPR",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 2,
+      "delta": -0.02,
+      "ci95": [
+        -0.07877547354578351,
+        0.04119596272490528
+      ],
+      "p_exact": 0.5,
+      "p_holm": 1.0
+    },
+    {
+      "before": "full",
+      "after": "project",
+      "metric": "TPR",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 6,
+      "delta": -0.06,
+      "ci95": [
+        -0.13635319241177857,
+        0.02381084893965396
+      ],
+      "p_exact": 0.03125,
+      "p_holm": 0.65625
+    },
+    {
+      "before": "full",
+      "after": "project",
+      "metric": "TPR_strict",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "before": "full",
+      "after": "project",
+      "metric": "PA",
+      "n": 100,
+      "zero_to_one": 2,
+      "one_to_zero": 0,
+      "delta": 0.02,
+      "ci95": [
+        -0.04119596272490522,
+        0.07877547354578351
+      ],
+      "p_exact": 0.5,
+      "p_holm": 1.0
+    },
+    {
+      "before": "full",
+      "after": "project",
+      "metric": "PA_strict",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "before": "docfilter",
+      "after": "group",
+      "metric": "FPR",
+      "n": 100,
+      "zero_to_one": 18,
+      "one_to_zero": 0,
+      "delta": 0.18,
+      "ci95": [
+        0.05945464323838201,
+        0.2825368559656478
+      ],
+      "p_exact": 7.62939453125e-06,
+      "p_holm": 0.00020599365234375
+    },
+    {
+      "before": "docfilter",
+      "after": "group",
+      "metric": "TPR",
+      "n": 100,
+      "zero_to_one": 26,
+      "one_to_zero": 0,
+      "delta": 0.26,
+      "ci95": [
+        0.12448187665270849,
+        0.3711465933557173
+      ],
+      "p_exact": 2.9802322387695312e-08,
+      "p_holm": 8.940696716308594e-07
+    },
+    {
+      "before": "docfilter",
+      "after": "group",
+      "metric": "TPR_strict",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "before": "docfilter",
+      "after": "group",
+      "metric": "PA",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 13,
+      "delta": -0.13,
+      "ci95": [
+        -0.22427194219330993,
+        -0.021856768592452835
+      ],
+      "p_exact": 0.000244140625,
+      "p_holm": 0.005859375
+    },
+    {
+      "before": "docfilter",
+      "after": "group",
+      "metric": "PA_strict",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "before": "docfilter",
+      "after": "project",
+      "metric": "FPR",
+      "n": 100,
+      "zero_to_one": 16,
+      "one_to_zero": 0,
+      "delta": 0.16,
+      "ci95": [
+        0.04406995804145164,
+        0.2595544479853614
+      ],
+      "p_exact": 3.0517578125e-05,
+      "p_holm": 0.000762939453125
+    },
+    {
+      "before": "docfilter",
+      "after": "project",
+      "metric": "TPR",
+      "n": 100,
+      "zero_to_one": 20,
+      "one_to_zero": 0,
+      "delta": 0.2,
+      "ci95": [
+        0.07522804953769624,
+        0.3051514893717888
+      ],
+      "p_exact": 1.9073486328125e-06,
+      "p_holm": 5.340576171875e-05
+    },
+    {
+      "before": "docfilter",
+      "after": "project",
+      "metric": "TPR_strict",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "before": "docfilter",
+      "after": "project",
+      "metric": "PA",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 11,
+      "delta": -0.11,
+      "ci95": [
+        -0.2000981121306843,
+        -0.007753621897003626
+      ],
+      "p_exact": 0.0009765625,
+      "p_holm": 0.021484375
+    },
+    {
+      "before": "docfilter",
+      "after": "project",
+      "metric": "PA_strict",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "before": "group",
+      "after": "project",
+      "metric": "FPR",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 2,
+      "delta": -0.02,
+      "ci95": [
+        -0.07877547354578351,
+        0.04119596272490528
+      ],
+      "p_exact": 0.5,
+      "p_holm": 1.0
+    },
+    {
+      "before": "group",
+      "after": "project",
+      "metric": "TPR",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 6,
+      "delta": -0.06,
+      "ci95": [
+        -0.13635319241177857,
+        0.02381084893965396
+      ],
+      "p_exact": 0.03125,
+      "p_holm": 0.65625
+    },
+    {
+      "before": "group",
+      "after": "project",
+      "metric": "TPR_strict",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "before": "group",
+      "after": "project",
+      "metric": "PA",
+      "n": 100,
+      "zero_to_one": 2,
+      "one_to_zero": 0,
+      "delta": 0.02,
+      "ci95": [
+        -0.04119596272490522,
+        0.07877547354578351
+      ],
+      "p_exact": 0.5,
+      "p_holm": 1.0
+    },
+    {
+      "before": "group",
+      "after": "project",
+      "metric": "PA_strict",
+      "n": 100,
+      "zero_to_one": 0,
+      "one_to_zero": 0,
+      "delta": 0.0,
+      "ci95": [
+        -0.0428740302384385,
+        0.0428740302384385
+      ],
+      "p_exact": 1.0,
+      "p_holm": 1.0
+    }
+  ],
+  "sha256": {
+    "inputs.jsonl": "6bb00e47bb1bcd5dffb70e0635bf3a280c6f9cc4e1c73c75e0bd776ce0d3d409",
+    "private_key.jsonl": "9cbd2ec52e2c0460658d74ca026038ab261b11b501a8b6f5a90f2c3040a8e41c",
+    "stand-0.5B.jsonl": "2a82020273a22d6b52a6b83cacb529be104a62cf1badb6cd7978005e28d49f6e"
+  },
+  "retrospective_capability": {
+    "n_observed": 4,
+    "notebook_pass": false
+  }
+}

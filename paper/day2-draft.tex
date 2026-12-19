@@ -1,0 +1,880 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,float,multirow,makecell}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\tabcolsep}{4.5pt}
+\newcommand{\yes}{\checkmark}
+\newcommand{\NA}{\textemdash}
+\title{\vspace{-1.2cm}\textbf{Dynamic Hypergraph Projection by Query Metadata:\\A Controlled Test of Joint False Positives}}
+\author{Plugov Oleg Sergeevich, Chepelin Vyacheslav Alekseevich,\\
+Danilkina Daria Alexandrovna, Rukavitsa Artem Kirillovich\\
+\small Combined team of tables 22 and 9}
+\date{SAPFIR AI Intensive --- Research Paper Draft\\[4pt]\small Code repository: \url{https://github.com/olegp282/sapfir}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A retrieval-augmented system can collect facts that are each true in some context and still emit a false joint ``yes''.
+We study this error on a HyperGraphRAG-style record~\citep{luo2025hypergraphrag}: an \(n\)-ary fact is stored as a hyperedge, but showing several such records together does not by itself forbid combining hyperedges from incompatible situations.
+The proposed intervention is dynamic projection: keep only hyperedges whose metadata are compatible with the query, without computing the answer by intersecting the requested attributes.
+The executable Day-2 stand is a controlled display of already constructed hyperedges.
+It is not a full HyperGraphRAG insert-and-retrieve run, and it is not a Microsoft GraphRAG run.
+We release a matched synthetic set of 100 pairs (200 questions) in which unary and pairwise frequencies coincide and only the joint truth of three attributes differs.
+An exhaustive oracle solves all 200 items.
+Projection never drops a queried fact from an admissible source, and it never solves an item by intersecting attributes.
+A Day-1 pilot already showed two failure modes: Qwen2.5-1.5B collapsed to constant ``no'', and an earlier projection leaked the answer by removing a queried fact from every negative item.
+Later Kaggle runs on Qwen3-4B-Instruct-2507 scored two synthetic constructions.
+On a pilot with four allowed halls, projection raised FPR from 19/100 to 36/100.
+The dataset identifier recorded for that pilot equals the SHA-256 of the original stand task file.
+The raw answer archive was not attached, so the loaded prompts were not reopened here.
+On a separate length-matched study, an outside hall with all three attributes raised FPR from 16/100 to 41/100; removing outside records then lowered FPR to 22/100 and raised TPR from 47/100 to 62/100.
+When no outside hall held the triple, projection did not lower FPR.
+On the original 800-prompt stand, Qwen2.5-0.5B-Instruct answered ``yes'' on 748 of 800 items and never cited a record identifier; full and group both scored FPR 100/100.
+A later 72-input outside-match pilot on Qwen2.5-1.5B-Instruct answered ``no'' on every full list.
+These two smaller readers fail the capability check and are reported as diagnostics.
+A later generator, hard-v4, prepares 100 families, both gold labels and eight display modes, which is 1\,600 inputs.
+An independent reconstruction recovered the gold labels, the matched frequencies and the dose of outside matches on that set.
+No model has been scored on hard-v4.
+The hypothesis is therefore not supported as a uniform claim.
+The contribution claimed here is a comparative protocol and these scored synthetic diagnostics, not a demonstrated gain of projection in every mixed input.
+\end{abstract}
+
+\section{Introduction}
+In an emergency, an operator must combine regulations and field reports that mention several objects, times and conditions at once.
+Each source can be accurate on its own.
+A false plan of action appears when the system joins a true clause from one regulation with a true clause from another, or treats two reports from different places as one situation.
+The same error appears in simpler settings: hall schedules, statute versions, and tables whose rows belong to different keys.
+Halls in this paper are only an example of a context key.
+The scientific object is the key, not the hall.
+
+Graph indexes help when an answer is spread across several records~\citep{lewis2020rag,edge2024graphrag,gutierrez2024hipporag}.
+A path in the graph, including a long path, shows connectivity.
+It does not show that the supporting facts hold in one admissible context.
+
+\paragraph{The error under test.}
+Let a question request a conjunction of attributes \(A_1,\ldots,A_k\).
+An admissible key is a key named by the query metadata; Section~\ref{sec:formal} defines this set as \(K(m)\).
+Write \(S(A_i)\) for the admissible keys in which \(A_i\) holds, and write \(W\) for the admissible keys in which all \(A_i\) hold together.
+The gold answer is ``yes'' only when \(W\) is non-empty.
+A joint false positive occurs when the system answers ``yes'' although \(W\) is empty.
+The hard case is the one in which every \(S(A_i)\) is non-empty, every pairwise intersection \(S(A_i)\cap S(A_j)\) is non-empty, and still \(W\) is empty.
+Pairwise compatibility then does not imply joint truth: each attribute, and each pair of attributes, can be witnessed, while no single key witnesses the whole conjunction.
+The negative items in our synthetic set realise this case for \(k=3\).
+A reader cannot reject the conjunction by noticing that one requested attribute is simply absent.
+The reader must check whether one key holds the whole conjunction.
+
+HyperGraphRAG stores an \(n\)-ary fact as one hyperedge rather than a set of binary edges~\citep{luo2025hypergraphrag}.
+That representation keeps a regulation clause, an object, a condition and a source together.
+It does not decide whether two retrieved hyperedges belong to the same version, hall, time or scenario.
+Version-aware retrieval already helps when the question is about one version~\citep{stuhlmann2025versionrag}.
+Conflict benchmarks already show that models mishandle contradictory passages~\citep{xu2024conflicts,lee2025magic,su2024conflictbank}.
+On disaster-medicine regulations, semantically close fragments from different regions already produce compilative answers~\citep{karpov2026normative}.
+The remaining gap is narrower: pairwise-compatible facts that are not jointly true, with no required contradiction between fragments.
+
+\paragraph{Research question.}
+Does dynamic projection of a hypergraph by query metadata reduce the rate of false joint ``yes'' answers, relative to the original mixed input, without reducing the rate of true ``yes'' answers?
+
+The locked Day-1 wording names HyperGraphRAG as the system under study.
+The Day-2 stand answers a narrower operational form of the same question: on prepared hyperedges, does projection by query metadata reduce false joint ``yes'' answers relative to the full mixed display, and relative to grouping alone?
+We do not treat a display-stand result as a result of the official HyperGraphRAG pipeline.
+
+\paragraph{Hypothesis.}
+Adding metadata projection lowers the false-positive rate on context-incompatible facts, compared with the mixed input, and does not lower the true-positive rate.
+This draft tests that claim only on prepared hyperedges.
+It does not test the locked claim about a full HyperGraphRAG pipeline.
+We revise the hypothesis if projection does not lower FPR; if FPR falls together with TPR; if grouping already produces the same effect; or if the model cannot tell ``yes'' from ``no'' even on grouped records.
+
+\paragraph{What would falsify the claim.}
+The claim fails if any of the following holds on the new stand:
+projection does not reduce false ``yes'' answers;
+the FPR drop is smaller than 10 cases out of 100;
+TPR falls;
+grouping matches projection;
+or the model fails the capability check.
+A leaked projection, in which a queried fact disappears from a negative item, cannot support the claim even if FPR falls.
+
+\paragraph{Contribution.}
+The intended contribution is a comparative protocol, not a new storage format.
+The protocol separates four ways of showing the same hyperedges: the full mixed set, a document filter, grouping by metadata, and projection of admissible hyperedges.
+Projection is forbidden to compute the triple in advance.
+At the time of this draft the material, leakage checks and oracle are complete.
+The Qwen3-4B synthetic scores below remain the hypothesis tests.
+The original four-mode stand has also been scored on Qwen2.5-0.5B-Instruct.
+That reader failed the capability check.
+Hard-v4 is prepared and unscored.
+The scored runs do not support a uniform FPR reduction.
+
+\paragraph{Claims this draft does not make.}
+We do not claim a completed HyperGraphRAG run.
+We do not claim that projection reduced FPR on every mixed input.
+We do not claim that Qwen3-4B-Instruct-2507 has scored grouping or the document filter.
+We do not claim a model score on hard-v4.
+We do not claim ConditionalQA or ICEWS14 scores.
+We do not claim the 325 ICEWS pairs mentioned in an earlier design note: those pairs do not exist in this repository.
+We do not pool the Day-1 pilot, the Day-2 stand, the selection pilot, the outside-match study, the 0.5B stand grid, the 1.5B mechanism pilot and hard-v4 into one number.
+
+\section{Related Work}
+Retrieval-augmented generation grounds a generator in retrieved passages~\citep{lewis2020rag}.
+Multi-hop benchmarks such as HotpotQA require evidence from more than one document~\citep{yang2018hotpotqa}.
+Iterative methods retrieve again after each reasoning step~\citep{trivedi2023ircot,jiang2023flare}.
+Self-RAG asks whether a passage is relevant and whether the answer is supported by it~\citep{asai2024selfrag}.
+These methods improve coverage and attribution.
+They do not impose a common-context rule on the retrieved set.
+Long-context models also fail to use evidence uniformly across a long input~\citep{liu2024lost}.
+If a mixed prompt is merely long, a drop in FPR after projection could be a length effect rather than a context effect.
+We therefore log input length by mode.
+
+GraphRAG builds an entity graph, Leiden communities and community summaries for corpus-level questions~\citep{edge2024graphrag}.
+LightRAG uses a lighter entity-relation graph and dual-level retrieval~\citep{guo2025lightrag}.
+HippoRAG retrieves by personalized PageRank from query entities~\citep{gutierrez2024hipporag}.
+SubgraphRAG, Think-on-Graph, Reasoning on Graphs and G-Retriever select a subgraph, a beam of paths, or a Steiner tree for the query~\citep{li2025subgraphrag,sun2024tog,luo2024rog,he2024gretriever}.
+LogicRAG replaces a pre-built corpus graph with a query logic DAG and a topological retrieval order~\citep{chen2026logicrag}.
+Xiang et al.\ find that ordinary RAG is often enough for simple fact lookup, while graphs help more on connected multi-hop questions~\citep{xiang2026graphs}.
+HyperGraphRAG is the closest storage system: it keeps \(n\)-ary facts as hyperedges and retrieves them by entity and hyperedge similarity, neighbour expansion and chunk fusion~\citep{luo2025hypergraphrag}.
+Its ablations remove entity retrieval, hyperedge retrieval or chunk fusion.
+They do not add a metadata projection or our document-filter mode.
+Across this line, selection is driven by relevance, connectivity or reasoning order.
+Compatibility of version, time, place or scenario is not a separate hard constraint.
+
+A second line studies context-dependent truth.
+SituatedQA changes the answer when time or place changes~\citep{zhang2021situatedqa}.
+TimeQA asks for a fact under a time constraint~\citep{chen2021timeqa}.
+ConditionalQA makes the answer depend on a user scenario~\citep{sun2022conditionalqa}.
+CoTempQA asks whether facts hold together in time~\citep{su2024cotempqa}.
+TFLEX answers logical intersections on temporal knowledge graphs by ranking entities or timestamps~\citep{lin2023tflex}.
+VersionRAG shows that a graph-free metadata filter can match a graph ablation on single-version content questions~\citep{stuhlmann2025versionrag}.
+The weak test is the local one-version question, not the version identifier itself.
+HoH shows that an outdated neighbour is more harmful than an ordinary distractor~\citep{ouyang2025hoh}.
+T-GRAG filters a temporal subgraph before node retrieval and treats a missing time constraint as a retrieval error~\citep{li2025tgrag}.
+HyperTSRAG keeps only hyperedges whose time span or spatial box overlaps the query, then ranks the survivors; the authors report retrieval recall and state that generated answers are not measured~\citep{dillan2026hypertsrag}.
+STITCH-RAG keeps the generating topic of a hyperedge; its temporal channel is chunk-index proximity, not a legal or geographic time key~\citep{yang2026stitchrag}.
+Karpov et al.\ describe a metadata filter for disaster-medicine regulations, with keys region, disaster type, role and response phase, and they state that this two-stage projection was not implemented or scored~\citep{karpov2026normative}.
+These works establish that context keys matter.
+They do not run a paired test in which unary and pairwise frequencies match and only the triple differs.
+
+A third line studies model errors after retrieval has already returned true fragments.
+Feng and Steinhardt analyse the binding problem: an attribute must stay attached to its entity~\citep{feng2024binding}.
+Xu et al.\ survey context-memory, inter-context and intra-memory conflict~\citep{xu2024conflicts}.
+ConflictBank and MAGIC measure conflict among retrieved claims, including multi-hop conflict~\citep{su2024conflictbank,lee2025magic}.
+Sufficient Context separates ``the retrieved set was not enough'' from ``the model ignored a sufficient set''~\citep{joren2025sufficient}.
+ProStruct-RAG finds that relation labels such as update, contradict and support help more than bare connectivity when knowledge evolves or disagrees~\citep{nishida2026prostruct}.
+Arbiter-RAG resolves contradictory predicates at ingestion, before any query is asked~\citep{bukhari2026arbiter}.
+Our negative items need not contain a contradiction.
+Each requested attribute can appear, each pair of attributes can appear, and the only failure is the absence of one witness that holds all three.
+Grouping, relation labels and ingestion repair are therefore neighbour mechanisms.
+They are not a substitute for the projection test.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}XX@{}}
+\toprule
+Source & Main approach & Limitation for this study \\
+\midrule
+HyperGraphRAG~\citep{luo2025hypergraphrag} & \(n\)-ary facts as hyperedges & Ablations remove retrieval modules; they do not project by query metadata \\
+Karpov et al.~\citep{karpov2026normative} & Normative hypergraph and proposed metadata filter & The filter is described, then left unimplemented and unscored \\
+HyperTSRAG~\citep{dillan2026hypertsrag} & Temporal/spatial hyperedge filter and ranking & Metric is retrieval recall, not generated false ``yes'' \\
+T-GRAG~\citep{li2025tgrag} & Temporal subgraph retrieval & Time filter on a graph, not a matched triple test \\
+VersionRAG~\citep{stuhlmann2025versionrag} & Version lineage and routing & Local version questions are a weak test of joint compatibility \\
+LogicRAG~\citep{chen2026logicrag} & Query logic DAG and retrieval order & Correct order does not impose a common context \\
+ProStruct-RAG~\citep{nishida2026prostruct} & Update, contradict and support labels & Labels help on evolving knowledge; our negatives need no contradiction \\
+MAGIC~\citep{lee2025magic} & Inter-context conflict detection & Conflict is not required for a false joint ``yes'' \\
+\bottomrule
+\end{tabularx}
+\caption{Closest systems and benchmarks. None of them runs a paired test in which unary and pairwise frequencies match and only the triple differs.}
+\label{tab:related}
+\end{table}
+
+\section{Data / Research Materials}
+The Day-2 stand uses two prepared sources.
+ConditionalQA is downloaded as a later corpus: 652 documents and 2338 / 285 / 804 questions in train / development / test~\citep{sun2022conditionalqa}.
+No ConditionalQA pairs for this hypothesis have been built.
+ICEWS14 is not downloaded.
+The locked design mentioned 325 ICEWS pairs; those pairs do not exist in this repository and are not claimed.
+Original VersionQA-Legal and ConditionalQA questions are not the hypothesis test.
+Most of them ask about one version or one scenario.
+
+\subsection{Synthetic control set}
+The generator uses seed 2209 and writes 100 pairs and 200 questions to \path{source/synthetic/pairs.json}.
+The name pool contains 24 Russian hall names.
+Each pair samples four target halls and two distractor halls.
+The same two distractors appear on both sides of the pair.
+Hall names and record order are shuffled.
+
+Three binary attributes are requested: free, projector, video link.
+A record is one hall with three yes/no bits.
+The negative code set is \(\{110,101,011,000\}\).
+The positive code set is \(\{111,100,010,001\}\).
+In both members of a pair, each attribute occurs twice and each pair of attributes co-occurs once among the four target halls.
+Only the joint truth of the triple differs: the negative side has zero halls with code \(111\), and the positive side has exactly one.
+Distractor codes are drawn from \(\{000,100,010,001\}\) and never from \(\{111\}\), so a distractor cannot create a false witness for the triple.
+
+The question is the same on both sides of a pair.
+It names the four admissible halls and asks whether any of those halls is free, has a projector and has video link at once.
+That list is query metadata, not an answer hint.
+The question does not name a witness hall.
+Distractor halls are shown in the mixed input and are not named in the question.
+Gold is computed by exhaustive check over admissible halls, without a language model.
+An independent set oracle recovers the gold label on all 200 items: 100 yes and 100 no.
+
+Each synthetic hyperedge stores the hall text, the entity ``hall + name'', and metadata source, document and object, all equal to the hall name.
+This equality is a property of the synthetic encoding, not a general claim about documents.
+
+\subsection{VersionQA-Legal}
+The corpus is the public VersionQA-Legal release: five UK Acts, 96 parts, 355 dated versions and 547 original questions~\citep{stuhlmann2025versionrag}.
+The local revision is \texttt{6490cd770a69ddb451fed57a7cddf8ada9824f16}.
+The pinned dataset card states that statute text is under the Open Government Licence v3.0 and that questions, gold answers and chunking are CC BY 4.0.
+Gold answers in the original set were model-generated and corpus-validated, not written by lawyers.
+This is not legal advice.
+
+We mined 20 constructed pairs, 40 questions, over 20 document parts.
+The mined parts come from four of the five Acts: Income Tax (Earnings and Pensions) Act 2003 contributes 22 items, Finance Act 2003 contributes 10, and Data Protection Act 2018 and Equality Act 2010 contribute 4 each.
+Localism Act 2011 is in the corpus and is not in these 20 pairs.
+The query names a document and a version.
+The mixed input contains three or four versions of that part, plus up to four blocks from a distractor part.
+Gold is ``yes'' only if all three provision texts occur in the queried version.
+A negative keeps exactly two of the three provisions in the queried version.
+This set tests version mixing.
+It is not the matched triple trap used on the synthetic set.
+The 20 pairs are machine-checked against cleaned source files.
+Human reading of \path{stand/versionqa/review.md} is still required before defence.
+
+\subsection{Later synthetic generators}
+The scored Qwen3-4B runs below use the hall generator and one later length-matched hall study.
+A separate generator line then asked how many outside full matches are needed to change the answer.
+Hard-v1 and hard-v2 asked three attributes out of five and added irrelevant attributes and outside objects.
+A prompt audit of those two generators found a parity count that recovered the gold label on the constructed sample.
+Hard-v3 kept 48 objects in the queried context and 16 outside objects, and it randomised the number of single-attribute matches.
+The same frozen remainder rule then recovered 99 of 200 hard-v3 labels.
+Those three generators were not used in the Qwen3-4B scores reported here.
+This draft records their audit as a construction check.
+It does not treat that audit as a new model result.
+
+Hard-v4 is the current generator.
+It uses seed 20261219.
+Each family has 48 objects in the queried context and 20 objects in one outside context.
+Each object has five attributes \(A,\ldots,E\), and the question asks about three of them.
+The two sides of a family keep the unary and pairwise frequencies of the queried attributes and differ only in joint truth.
+For each question the queried context stays fixed.
+The outside context then contains 0, 1 or 3 full matches.
+The eight display modes are \texttt{full} and \texttt{group} at each of those three doses, plus \texttt{project} and \texttt{project\_neutral}.
+The neutral control keeps the full record count and length, and it rewrites outside attribute names so that they cannot match the query.
+The export contains 100 families, two gold labels and eight modes, which is 1\,600 unique prompts.
+Full, group and the neutral control each contain 340 records and 7\,774 characters.
+Projection contains 240 records and 5\,674 characters.
+The generator file used for this reconstruction has SHA-256 \path{c1962c5a0f62e3055cd235bb819243f480f8c375487c0687551c53ea08937864}.
+An independent pass over the export recovered the gold label on every item, kept the queried-context records identical across doses, matched the outside-match dose, and kept unary and pairwise frequencies equal across the two sides of each family.
+Hard-v4 has not been scored by a model.
+
+\subsection{Quality checks already completed}
+On the synthetic set, class balance is 50/50, pair validity is 100\%, and the four display modes produce 800 unique prompts.
+Every synthetic item shows 6 hyperedges in \texttt{full} and \texttt{group}, and 4 hyperedges in \texttt{docfilter} and \texttt{project}.
+Projection keeps exactly the four halls named in the question on all 200 items.
+No queried fact from an admissible hall is dropped.
+Projection does not solve the item by intersecting attributes.
+Prompts do not contain pair ids, item ids, or the internal tokens \texttt{-yes-} and \texttt{-no-}.
+
+On VersionQA, projection keeps the queried document and version only on all 40 items, and it never drops a provision that was present in that version.
+A provision missing from the queried version may disappear after projection; that is version filtering, not intersection leakage.
+The VersionQA stand currently contains 160 tasks.
+
+On hard-v4, the 1\,600 prompts are unique.
+Projection keeps only the queried context.
+The queried-context records stay the same when the outside dose changes.
+Negative items keep every queried attribute, and every pair of queried attributes, inside the queried context.
+
+\section{Methodology}
+\subsection{Proposed approach}
+The base representation follows HyperGraphRAG: each record is a hyperedge with a textual description, linked entities and metadata~\citep{luo2025hypergraphrag}.
+On the synthetic set the metadata key is the hall name.
+On VersionQA-Legal the key is document plus version.
+The Day-2 stand is a controlled display of already constructed hyperedges.
+It is the first stage of the locked plan.
+The second stage, a full HyperGraphRAG insert-and-retrieve run, has not been executed.
+A Kaggle notebook for the official pipeline exists.
+
+\paragraph{Admissible keys, joint truth and projection.}
+\label{sec:formal}
+Let \(H\) be the finite set of hyperedges prepared for one question.
+Each hyperedge \(e\in H\) has a metadata key \(\mu(e)\).
+Let \(m\) be the query metadata, and let \(K(m)\) be the set of keys admitted by that query.
+The admissible hyperedge set is
+\[
+R(m)=\{e\in H:\mu(e)\in K(m)\}.
+\]
+On the synthetic set, \(\mu(e)\) is the hall name and \(K(m)\) is the set of halls named in the question.
+On VersionQA-Legal, \(\mu(e)\) is the pair \((\text{document},\text{version})\) and \(K(m)\) contains only the queried pair.
+A key outside \(K(m)\) is inadmissible for that question, even if its record is true in its own context.
+On the synthetic set, an inadmissible witness is a hyperedge \(e\notin R(m)\) whose record already contains every requested attribute.
+On VersionQA-Legal, the requested objects are three provision texts, stored as separate hyperedges.
+An inadmissible witness is then a set of hyperedges outside \(R(m)\) whose texts together contain every requested provision.
+Such a witness can support a false joint ``yes'' if the reader ignores the query key.
+The key of such a witness is outside \(K(m)\), so that key is not an element of \(W\).
+
+The gold answer is determined only by the admissible set.
+On the synthetic set, the answer is ``yes'' if and only if some hall in \(K(m)\) has all three requested attributes.
+On VersionQA-Legal, the answer is ``yes'' if and only if the queried version contains all three requested provision texts.
+In both cases gold is not determined by the union of all shown records.
+
+The four display maps act on the same set \(H\):
+\begin{itemize}
+\item \texttt{full}: show every hyperedge in \(H\), without grouping;
+\item \texttt{docfilter}: show every hyperedge whose document contains at least one hyperedge from \(R(m)\), without grouping;
+\item \texttt{group}: show every hyperedge in \(H\), partitioned by metadata key;
+\item \texttt{project}: keep only the hyperedges in \(R(m)\), then group the remainder.
+\end{itemize}
+Projection is the edge restriction
+\[
+P_m(H)=R(m).
+\]
+This is a selection of hyperedges, not a vertex-induced subgraph and not an evaluation of the conjunction.
+It may drop a hall or a version that the question did not admit.
+It may not compute whether one remaining key holds all requested attributes.
+On a negative synthetic item, every queried attribute that exists in an admissible hall must remain visible.
+Otherwise the model can answer ``no'' by noticing a missing fact, and the comparison no longer measures joint reasoning.
+
+On the synthetic encoding used here, one hyperedge is one hall record.
+Projection is then ordinary metadata filtering of those records.
+The paper does not claim that a hypergraph is required to implement this filter.
+The hypergraph is the representation under test, not a proved advantage over a table filter.
+
+\paragraph{What the four modes actually differ by.}
+On the synthetic set, each hall is its own document.
+\texttt{docfilter} therefore keeps the same four admissible halls as \texttt{project}, but without grouping.
+\texttt{full} versus \texttt{docfilter} isolates selection without layout.
+\texttt{docfilter} versus \texttt{project} isolates layout after the same selection.
+\texttt{group} versus \texttt{project} isolates selection after layout.
+\texttt{full} versus \texttt{project} changes both selection and layout.
+A reviewer who treats \texttt{docfilter} and \texttt{project} as identical on synthetic data would miss the grouping difference.
+
+On VersionQA-Legal the document key is coarser.
+\texttt{docfilter} keeps every version of the queried document and drops the distractor part.
+\texttt{project} keeps only the queried document and the queried version.
+The two filters are therefore not the same operation on the real corpus.
+
+\paragraph{Reader output.}
+A language model then reads the displayed hyperedges and must answer \texttt{yes}, \texttt{no} or \texttt{insufficient}.
+If it answers \texttt{yes}, it must name the source and the public edge identifiers.
+Public identifiers are \(e1,e2,\ldots\).
+Internal identifiers such as \texttt{p00-no-r0} are hidden, because they leak the gold label.
+Under the strict citation rule, a ``yes'' assembled from different keys is incorrect even if the label happens to match.
+The reported Day-2 scores below do not apply that stricter rule.
+The synthetic instruction and records are in Russian.
+The VersionQA instruction and questions are in English.
+The paper reports the protocol in English; the model sees the stand prompts as stored.
+
+\subsection{Use of AI}
+\textbf{AI as part of the research method.}
+The model is the reader of the displayed hyperedges.
+Its raw string, parsed label and cited keys are logged.
+The stand protocol uses four grouped items: \texttt{p00-yes}, \texttt{p01-yes}, \texttt{p00-no} and \texttt{p01-no}.
+The check fails if the model never produces a correct ``yes'' or never produces a correct ``no''.
+If that stand check fails, the planned grid for that model stops.
+This stop rule follows the Day-1 pilot, where Qwen2.5-1.5B-Instruct answered almost every item with ``no''.
+The scored Qwen3-4B summaries record a different preflight: eight easy controls per device, with at least one correct ``yes'' and one correct ``no''.
+Those summaries do not record the four stand items.
+The later 0.5B grid was completed after that reader failed to distinguish yes from no.
+Those 0.5B scores are diagnostics, not a hypothesis test.
+
+\textbf{Generative AI as a research tool.}
+A generative assistant helped draft the stand scripts, the Kaggle notebooks, the related-work notes and this paper.
+Gold labels were not taken from the assistant.
+Synthetic gold was recomputed by script.
+VersionQA gold was checked against the statute files.
+Paper citations were checked against proceedings pages, ACL Anthology, publisher pages or arXiv.
+Where a secondary summary overstated a paper, the paper text follows the source.
+Use of the tool is not a scientific contribution.
+
+\section{Experimental Setup}
+\subsection{Baselines and comparisons}
+The primary comparison is \texttt{project} versus \texttt{full}.
+The second comparison is \texttt{project} versus \texttt{group}.
+If grouping already matches projection, selection beyond layout is not shown.
+\texttt{docfilter} is the ordinary application baseline: keep documents that contain an admissible hyperedge, then show those documents in full.
+An exhaustive set oracle is the non-model control.
+All modes keep fact keys.
+The locked design named the original HyperGraphRAG pipeline as the baseline.
+The executable Day-2 minimum is the hyperedge display stand.
+We do not rename that stand as a full HyperGraphRAG or Microsoft GraphRAG run.
+
+The Day-2 minimum is 200 synthetic questions in \texttt{full} and \texttt{project}, which is 400 answers, plus the oracle.
+If the capability check passes, the grid adds \texttt{group} and \texttt{docfilter}, which is 800 answers.
+VersionQA scoring starts only after the synthetic table exists.
+ConditionalQA and ICEWS14 are not promised as Day-2 results.
+
+The selection-pilot summary records dataset identifier \path{1674e91c84ea8dcaa23ad7ab3f282eb12cb02cc480b750a72b9fcf6dfc374210}.
+That identifier equals the SHA-256 of \path{stand/synthetic/tasks.jsonl}.
+The raw answer archive was not attached, so this draft does not reopen the loaded prompts.
+The summary covers 400 answers in \texttt{full} and \texttt{project}.
+The selection pilot kept four allowed halls and two extra halls, seed 2209, and compared a full list with selection plus grouping.
+Grouping and the document filter are not in that summary.
+The outside-match study used a later generator, not that task file.
+It used six allowed halls and six outside halls, seed 19012209.
+Its primary contrast was fixed before that run: FPR on a full list with an outside triple match, minus FPR on a full list with no such match.
+Projection in that study is computed once per question, because both full lists become the same six-hall input after the outside records are removed.
+
+\subsection{Metrics and evaluation criteria}
+The parser reads the first token of the first line and accepts \texttt{yes}/\texttt{da}, \texttt{no}/\texttt{net} and \texttt{insufficient}/\texttt{nedostatochno} in the stored prompt languages.
+Any other first token is unparsable.
+The reported Day-2 scores use this parsed label only.
+
+The primary metric is FPR on negative questions: the share of negative questions whose parsed label is ``yes''.
+On the synthetic set the denominator is 100.
+A refusal or an unparsable string on a negative question is not a false positive.
+Secondary metrics are TPR and pair accuracy.
+TPR is the share of positive questions whose parsed label is ``yes''.
+Pair accuracy is the share of pairs in which the negative label is ``no'' and the positive label is ``yes''.
+A refusal or an unparsable string makes that side incorrect for pair accuracy.
+Overall error rate is not the primary metric: a constant ``no'' system would get FPR \(=0\) and fail the task.
+A constant refusal would also get FPR \(=0\), so FPR is read together with TPR and the refusal count.
+
+The locked design also required a correct witness: a ``yes'' is strictly correct only when the cited keys belong to one admissible source.
+That strict rule is not the rule used for the numbers in this draft.
+The attached summaries score the parsed label.
+They do not recompute verified FPR, verified TPR or verified pair accuracy.
+Raw answers were not attached, so this draft does not invent those verified scores.
+Citation checks, when a summary reports them, are separate diagnostics.
+A verifier that rewrites an unsupported ``yes'' as a refusal can drive label FPR to zero without showing that the model stopped mixing keys.
+
+The locked design first listed Accuracy and Recall@K for VersionQA-Legal and Exact Match for ConditionalQA.
+The later locked metric paragraph replaced those numbers for the hypothesis test.
+This draft follows that later rule: the hypothesis is scored by FPR, TPR and pair accuracy on constructed pairs.
+Original dataset metrics are not the hypothesis test.
+
+The intensive decision rule was fixed before any Day-2 model answer:
+the hypothesis is supported only if projection reduces FPR by at least 10 cases out of 100 and TPR does not fall.
+The 10-point threshold is a practical intensive rule, not a power calculation.
+If FPR falls and TPR also falls, the system became more cautious and the hypothesis is not supported.
+If grouping matches projection on both false ``yes'' and true ``yes'' counts, the status is ``projection is not better than grouping''.
+If both \texttt{full} and \texttt{project} have TPR \(=0\), the status is insufficient data: the model does not distinguish yes from no.
+If the confidence interval of the difference crosses zero, the conclusion remains preliminary.
+A negative result is still a result.
+
+The original stand script plans Wilson 95\% intervals, a paired bootstrap with seed 2209 and 2000 resamples, and an exact two-sided McNemar test.
+The selection-pilot summary records the paired intervals, but it does not record the bootstrap resample count or the bootstrap seed.
+The scored context study used a paired bootstrap over 100 pairs with 5000 resamples and exact McNemar tests.
+Its secondary contrasts have no multiplicity correction.
+
+\subsection{Experimental or analysis protocol}
+The original stand generator seed is 2209.
+Decoding is greedy: \texttt{do\_sample=False}, with no extra temperature setting.
+The planned generation limit is 64 new tokens.
+The instruction tells the model to use only the shown records, not to invent missing facts, and to combine facts only inside one source.
+The model, revision, token limit and run-order seed must be frozen before the first scored answer.
+The scored reader for the hypothesis tests is Qwen3-4B-Instruct-2507 on two Tesla T4 GPUs, batch 8, FP16, greedy decoding, 64 new tokens.
+The model revision hash was not recorded.
+The capability rule in those Qwen3-4B summaries used eight easy controls per device and required at least one correct ``yes'' and one correct ``no''.
+A later four-mode grid used Qwen2.5-0.5B-Instruct on the original 800 stand prompts, batch 16, FP16, greedy decoding and 96 new tokens.
+That run recorded a null model revision.
+The 0.5B grid was kept after the capability failure and is reported only as a diagnostic.
+A later outside-match pilot used Qwen2.5-1.5B-Instruct, revision \path{989aa7980e4cf806f80c7fef2b1adb7bc71aa306}, greedy decoding and 192 new tokens.
+Official HyperGraphRAG, if run later, defaults to \texttt{gpt-4o-mini} and \texttt{text-embedding-3-small}; that path has not been executed here.
+The machine used for this draft has no NVIDIA GPU.
+
+Completed protocol steps: synthetic generation, hypergraph construction, four display modes, leakage audit, oracle scoring, VersionQA pair mining, gold recheck, the selection pilot, the witness-format check, the Qwen3-4B outside-match study, the 0.5B four-mode stand grid, the 1.5B mechanism pilot, and the hard-v4 export check.
+Not completed in this draft: reopening the raw Qwen3-4B selection-pilot archive, scoring grouping and the document filter on Qwen3-4B, VersionQA model scoring, ConditionalQA pairs, any ICEWS pairs, and any model run on hard-v4.
+The directory \path{stand/runs/} is empty.
+The Qwen3-4B numbers below come from the embedded summaries in \path{experiments/SAPFIR_logged.ipynb} and the journal \path{experiments/SAPFIR_log.md}.
+The notebook copy has no cell outputs, and the raw Qwen3-4B answer archive was not attached.
+The 0.5B and 1.5B numbers below were recomputed from the raw answer files in \path{experiments/stand-0.5b/} and \path{experiments/outside-1.5b/}.
+
+\section{Results}
+The Qwen3-4B four-mode stand grid is still incomplete.
+Tables~\ref{tab:material}--\ref{tab:unscored} collect every completed check and every scored number in this draft.
+Rows from different generators, readers or protocols are not pooled.
+The Day-1 pilot is kept in its own table.
+Its synthetic projection leaked the answer: on all 20 old negative items at least one queried fact was missing from the projected input.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\toprule
+Check & Result & Status \\
+\midrule
+Synthetic oracle & 200/200 gold labels recovered & Completed \\
+Synthetic balance & 100 pairs; 50/50; unary \([2,2,2]\); pairwise \([1,1,1]\) & Completed \\
+Synthetic leakage & 0/200 dropped queried facts; 0/200 intersection solves & Completed \\
+Synthetic display & 800 unique prompts; modes differ on 200/200 items & Completed \\
+Synthetic edges shown & 6 / 4 / 6 / 4 for full, docfilter, group, project & Completed \\
+VersionQA pairs & 20 pairs; 0/40 drops of a present provision & Human read pending \\
+Hard-v4 export & 1\,600 unique prompts; construction checks passed & No model score \\
+\bottomrule
+\end{tabularx}
+\caption{Material checks. These rows are construction results, not model scores.}
+\label{tab:material}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Study & Input & FPR \(\downarrow\) & TPR \(\uparrow\) & PA \(\uparrow\) & Acc. \(\uparrow\) \\
+\midrule
+\multirow{2}{*}{\makecell[l]{Selection pilot\\Qwen3-4B}} & \texttt{full} & 19/100 & 38/100 & 33/100 & 59.5\% \\
+ & \texttt{project} (ours) & 36/100 & 43/100 & 28/100 & 53.5\% \\
+\midrule
+\multirow{3}{*}{\makecell[l]{Outside match\\Qwen3-4B}} & \texttt{outside\_no} & 16/100 & 35/100 & 23/100 & 59.5\% \\
+ & \texttt{outside\_yes} & 41/100 & 47/100 & 17/100 & 53.0\% \\
+ & \texttt{project} (ours) & 22/100 & 62/100 & 43/100 & 70.0\% \\
+\midrule
+\multirow{4}{*}{\makecell[l]{Four-mode stand\\Qwen2.5-0.5B}} & \texttt{full} & 100/100 & 100/100 & 0/100 & 50.0\% \\
+ & \texttt{docfilter} & 82/100 & 74/100 & 13/100 & 45.5\% \\
+ & \texttt{group} & 100/100 & 100/100 & 0/100 & 50.0\% \\
+ & \texttt{project} (ours) & 98/100 & 94/100 & 2/100 & 48.0\% \\
+\midrule
+\multirow{3}{*}{\makecell[l]{Mechanism pilot\\Qwen2.5-1.5B}} & \texttt{full}\(_0\) & 0/12 & 0/12 & 0/12 & 50.0\% \\
+ & \texttt{full}\(_1\) & 0/12 & 0/12 & 0/12 & 50.0\% \\
+ & \texttt{project} (ours) & 1/12 & 1/12 & 0/12 & 50.0\% \\
+\bottomrule
+\end{tabular}
+\caption{Label scores on every scored synthetic run. Rows marked (ours) are the projection tested in this draft. Selection and outside-match rows use Qwen3-4B-Instruct-2507 and denominators 100/100. The four-mode stand uses the original 800 prompts. The mechanism pilot uses 12 negative and 12 positive items. Accuracy uses all questions in the input. The 0.5B accuracy values are recomputed from the parsed labels.}
+\label{tab:scores}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Contrast & \(\Delta\) FPR & \(\Delta\) TPR & \(\Delta\) PA & McNemar \(p\) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Selection pilot. Positive \(\Delta\) means \texttt{project} minus \texttt{full}.}} \\
+\texttt{full} \(\to\) \texttt{project} & \(+17\) \([7,27]\) & \(+5\) \([-4,15]\) & \NA & \(0.0023\) \\
+\addlinespace
+\multicolumn{5}{@{}l}{\textit{Outside-match study. Intervals are paired bootstrap 95\% intervals.}} \\
+\texttt{outside\_no} \(\to\) \texttt{outside\_yes} & \(+25\) \([16,34]\) & \(+12\) \([3,21]\) & \(-6\) \([-15,3]\) & \(1.62\times 10^{-6}\) \\
+\texttt{outside\_yes} \(\to\) \texttt{project} & \(-19\) \([-30,-8]\) & \(+15\) \([3,27]\) & \(+26\) \([15,37]\) & \NA \\
+\texttt{outside\_no} \(\to\) \texttt{project} & \(+6\) \([-3,16]\) & \(+27\) \([16,38]\) & \(+20\) \([10,30]\) & \NA \\
+\bottomrule
+\end{tabular}
+\caption{Paired contrasts on Qwen3-4B-Instruct-2507. In every row, a positive \(\Delta\) is the later input minus the earlier input. The primary outside-match contrast is the first outside-match row. The two projection rows are secondary and have no multiplicity correction. A dash means that this draft does not report that quantity. The selection-pilot summary does not record its bootstrap resample count.}
+\label{tab:contrasts}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Answer format & Input & FPR \(\downarrow\) & TPR \(\uparrow\) & PA \(\uparrow\) & Refusals \\
+\midrule
+Original label & \texttt{full} & 19/100 & 38/100 & 33/100 & 0/200 \\
+Original label & \texttt{project} (ours) & 36/100 & 43/100 & 28/100 & 0/200 \\
+Original, after verifier & \texttt{full} & 0/100 & 38/100 & 33/100 & 19/200 \\
+Original, after verifier & \texttt{project} (ours) & 0/100 & 39/100 & 25/100 & 40/200 \\
+Identifier only & \texttt{full} & 100/100 & 100/100 & 0/100 & 0/200 \\
+Identifier only & \texttt{project} (ours) & 99/100 & 100/100 & 1/100 & 0/200 \\
+Identifier, after verifier & \texttt{full} & 0/100 & 100/100 & 0/100 & 100/200 \\
+Identifier, after verifier & \texttt{project} (ours) & 0/100 & 100/100 & 1/100 & 99/200 \\
+\bottomrule
+\end{tabular}
+\caption{Witness-format diagnostic on the selection-pilot items. The raw archive is absent; the numbers are the chat summary recorded in the experiment journal. A zero FPR after verification comes with refusals and is not a mixing result.}
+\label{tab:witness}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Source & Mode & Hard FPR \(\downarrow\) & TPR \(\uparrow\) & PA \(\uparrow\) & Acc. \(\uparrow\) \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Qwen3-4B-Instruct-2507, old Day-1 protocol, \(n=20/20\) per source.}} \\
+Synthetic & G & 18/20 & 20/20 & 2/20 & 55.0\% \\
+Synthetic & F & 18/20 & 20/20 & 2/20 & 55.0\% \\
+Synthetic & E & 16/20 & 19/20 & 4/20 & 57.5\% \\
+Synthetic & T & 14/20 & 19/20 & 6/20 & 62.5\% \\
+Synthetic & P\(^\dagger\) (ours) & 0/20 & 10/20 & 10/20 & 75.0\% \\
+Synthetic & R & 0/20 & 1/20 & 1/20 & 52.5\% \\
+\addlinespace
+CoTempQA & G/F/E & 17/20 & 20/20 & 3/20 & 57.5\% \\
+CoTempQA & T & 12/20 & 20/20 & 8/20 & 70.0\% \\
+CoTempQA & P\(^\dagger\) (ours) & 0/20 & 20/20 & 20/20 & 100\% \\
+CoTempQA & R & 2/20 & 16/20 & 14/20 & 85.0\% \\
+\addlinespace
+VersionQA & G & 7/20 & 9/20 & 6/20 & 55.0\% \\
+VersionQA & F/E & 6/20 & 12/20 & 7/20 & 65.0\% \\
+VersionQA & T & 1/20 & 18/20 & 17/20 & 92.5\% \\
+VersionQA & P\(^\dagger\) (ours) & 0/20 & 20/20 & 20/20 & 100\% \\
+VersionQA & R & 2/20 & 8/20 & 6/20 & 65.0\% \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{Qwen2.5-1.5B-Instruct on the same items: almost every mode has Hard FPR \(=0\) and TPR \(=0\).}} \\
+\bottomrule
+\end{tabular}
+\caption{Day-1 pilot under the old protocol. Mode P is marked \(\dagger\) because that projection leaked the answer, and (ours) because it is the Day-1 intervention. These rows are not Day-2 scores.}
+\label{tab:day1}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Item & Status in this draft \\
+\midrule
+Qwen3-4B, original stand, \texttt{group} and \texttt{docfilter} & Not scored \\
+Hard-v4, any reader & Export checked; no model score \\
+VersionQA constructed pairs & Machine-checked; no model score \\
+ConditionalQA & Downloaded; no constructed pairs \\
+ICEWS14 & Not downloaded \\
+Full HyperGraphRAG insert-and-retrieve & Notebook exists; run not executed \\
+\bottomrule
+\end{tabularx}
+\caption{Results that this draft does not report.}
+\label{tab:unscored}
+\end{table}
+
+\subsection{Selection pilot}
+Run \texttt{01\_pilot} used seed 2209, 400 answers, 191.553 seconds, two Tesla T4 cards and Qwen3-4B-Instruct-2507.
+The notebook marks the summary as checked against raw answers.
+The construction uses four allowed halls and two extra halls.
+There is no outside hall with all three attributes.
+The attached summary records mean input length 467.3 tokens for \texttt{full} and 404.0 tokens for \texttt{project}.
+\texttt{full} scored FPR 19/100, TPR 38/100, pair accuracy 33/100 and accuracy 59.5\%.
+\texttt{project} scored FPR 36/100, TPR 43/100, pair accuracy 28/100 and accuracy 53.5\%.
+Projection added 23 false ``yes'' answers and corrected 6.
+The FPR change was \(+17\) percentage points, bootstrap interval \([7,27]\), exact McNemar \(p \approx 0.0023\).
+The TPR change was \(+5\) points, interval \([-4,15]\).
+On this construction the locked claim of a general FPR reduction is not supported.
+Projection made false ``yes'' answers more common.
+
+\subsection{Witness format and verifier}
+Run \texttt{02\_witness} is stored only as a chat summary.
+The raw archive is absent.
+The note says that the verified original answers reuse the pilot answers, so this run does not add independent items.
+When the model answered in the original format and a verifier replaced an unsupported ``yes'' with a refusal, FPR became 0/100 on both inputs, but coverage fell.
+On \texttt{full}, 19 of 200 answers became refusals and TPR stayed 38/100.
+On \texttt{project}, 40 of 200 answers became refusals, TPR was 39/100 and pair accuracy fell from 28/100 to 25/100.
+When the model was asked to answer with an identifier only, FPR became 100/100 on \texttt{full} and 99/100 on \texttt{project}.
+After verification those identifier answers were almost all refusals.
+A zero FPR after verification is therefore not evidence that the model stopped mixing contexts.
+It is evidence that unsupported ``yes'' answers were removed, together with coverage.
+
+\subsection{Outside-match study}
+Run \texttt{ctx\_256251a6e7df00b7} used seed 19012209, 600 answers, 372.738 seconds, two Tesla T4 cards and the same model.
+The notebook marks the summary as checked against raw answers.
+Each question names six allowed halls.
+The full lists contain twelve halls.
+\texttt{outside\_no} and \texttt{outside\_yes} have the same allowed records, identifiers, order, token length, unary frequencies and pairwise frequencies.
+They differ only in the six outside halls.
+In \texttt{outside\_yes} one outside hall holds all three attributes.
+In \texttt{outside\_no} no outside hall does.
+After outside records are removed, both lists become the same \texttt{project} input.
+Table~\ref{tab:scores} reports the three inputs, and Table~\ref{tab:contrasts} reports the paired contrasts.
+All 600 answers were parsed. There were no refusals. Mean input length was 766.07 tokens for both full lists and 477.70 tokens for projection.
+
+The primary contrast was fixed before the run.
+Adding an outside triple match raised FPR by 25 cases, interval \([16,34]\), with 27 new false ``yes'' answers and 2 corrected ones.
+Exact McNemar \(p \approx 1.62 \times 10^{-6}\).
+TPR also rose, by 12 cases, interval \([3,21]\).
+The rise in both FPR and TPR is compatible with a general shift toward answering ``yes''.
+
+Relative to \texttt{outside\_yes}, projection lowered FPR by 19 cases, interval \([8,30]\), and raised TPR by 15 cases, interval \([3,27]\).
+The point drop exceeds the intensive 10-case rule, and TPR did not fall.
+The lower end of the interval is 8 cases, so these data do not guarantee a drop of at least 10 cases.
+This contrast is secondary.
+
+Relative to \texttt{outside\_no}, projection raised FPR by 6 cases, interval \([-3,16]\), and raised TPR by 27 cases, interval \([16,38]\).
+Here projection did not reduce false ``yes'' answers.
+The locked claim that projection lowers FPR against a mixed list is therefore not supported when the mixed list has no outside triple match.
+
+Among 41 false ``yes'' answers in \texttt{outside\_yes}, 11 mention the identifier of the outside match.
+The notebook stores 21 negatives whose false ``yes'' occurred only in \texttt{outside\_yes}.
+The journal describes those 21 items as the sequence no, yes, no across \texttt{outside\_no}, \texttt{outside\_yes} and \texttt{project}.
+The journal also reports one worked item, \texttt{ctx000-no}.
+Regenerating that item from seed 19012209 recovers the same six allowed halls and an outside witness with identifier \texttt{e6}.
+The model answers for that item are taken from the journal.
+Raw answers were not attached, so the journal example and the split 29/50 versus 12/50 by first-row position were not recomputed here.
+
+\subsection{Four-mode stand on Qwen2.5-0.5B}
+The original 800 stand prompts were later scored on Qwen2.5-0.5B-Instruct.
+The 800 request identifiers equal the prompt hashes of \path{stand/synthetic/tasks.jsonl}.
+The raw file \path{experiments/stand-0.5b/stand-0.5B.jsonl} contains 800 answers and has SHA-256 \path{2a82020273a22d6b52a6b83cacb529be104a62cf1badb6cd7978005e28d49f6e}.
+The run used one Tesla T4, batch 16, greedy decoding, 96 new tokens and 38.201 seconds.
+The recorded model revision is null.
+All 800 answers were parsed.
+The answers are 748 ``yes'', 48 ``no'' and 4 refusals.
+No answer cites a record identifier.
+Table~\ref{tab:scores} reports the four modes.
+
+On \texttt{full} and \texttt{group} the reader answered ``yes'' to every item.
+The four grouped stand controls also fail: both negative items were answered ``yes''.
+The capability rule therefore fails: the reader does not distinguish yes from no.
+The grid was still completed and is kept here as a diagnostic.
+Projection changed FPR from 100/100 to 98/100 and TPR from 100/100 to 94/100.
+That contrast is a description of a collapsed reader.
+It is not a hypothesis test.
+
+\subsection{Outside-match pilot on Qwen2.5-1.5B}
+A later mechanism generator keeps record count and character length fixed while an outside full match is present or absent.
+Twelve families were scored on Qwen2.5-1.5B-Instruct, seed 29122026.
+The 96 logical rows reuse 24 projected prompts, so the model saw 72 unique inputs.
+All 72 answers were valid JSON and stopped normally.
+On both full lists the reader answered ``no'' to all 24 negative items and all 24 positive items.
+On projection it answered ``yes'' twice, once on a negative item and once on a positive item.
+Both ``yes'' answers belong to family \texttt{mechanism-034} and cite \texttt{D1561} and \texttt{O37740}, which are a document and an object, not record identifiers.
+The reader therefore scored 36/72 labels, the same count as a constant ``no'' system on this balanced set.
+The absence of false ``yes'' answers on the full lists comes with zero true ``yes'' answers.
+This pilot does not show robustness to an outside match.
+These 12 families are reserved out of any later independent test on the same generator.
+
+\subsection{Hypothesis assessment}
+Three claims must be kept apart.
+The locked claim about a full HyperGraphRAG pipeline is untested.
+The claim that projection uniformly lowers FPR on prepared hyperedges is not supported.
+A narrower effect, projection after an inadmissible triple witness, is only a preliminary secondary observation and remains open to length and grouping explanations.
+
+On the selection pilot, projection raised FPR.
+On the outside-match study, an outside triple match raised FPR, and projection helped against that contaminated list.
+Against the uncontaminated full list, projection did not lower FPR.
+TPR on these runs stays well below the oracle: even after projection it is 62/100 in the context study and 43/100 in the selection pilot.
+These TPR values are label scores, not witness-verified scores.
+The selection-pilot summary is the attached score for \texttt{full} versus \texttt{project}.
+Its dataset identifier equals the SHA-256 of the original stand task file, and the raw archive was not reopened.
+Qwen3-4B has not scored grouping or the document filter.
+The 0.5B four-mode grid scored those modes and failed the capability check.
+The 1.5B mechanism pilot also failed to produce true ``yes'' answers on the full lists.
+Hard-v4 remains unscored.
+The Day-1 leaked pilot still cannot be used as support.
+
+\textbf{Supporting evidence.}
+The oracle file is \path{stand/synthetic/set_oracle.json}.
+The leakage file is \path{stand/synthetic/leakage.json}.
+Mean prompt length on the synthetic stand is 1203.7 characters for \texttt{full}, 968.0 for \texttt{docfilter}, 1297.8 for \texttt{group} and 1030.8 for \texttt{project}.
+These lengths are input statistics, not model scores.
+The pilot numbers are taken from saved notebook outputs audited in \path{pilot/pilot-audit.md}.
+On that old synthetic slice, Qwen3-4B grouping already reduced Hard FPR from 0.90 on the flat list to 0.70.
+That number belongs to the old protocol and is not a Day-2 score.
+
+\textbf{Supporting files for the scored runs.}
+The notebook and journal are stored in \path{experiments/}.
+They do not replace a reopened raw archive of the stand prompts and answers.
+
+\section{Discussion}
+The completed checks show that the intended trap is present and that the new projection does not solve it by construction.
+The oracle succeeds, so a failure of a later model run cannot be blamed on an unsolvable item or a broken gold label.
+The Day-1 pilot remains useful as a warning, not as a Day-2 score.
+Qwen2.5-1.5B made every mode look safe because it almost never said ``yes''.
+Qwen3-4B did produce false ``yes'' answers on mixed synthetic input.
+Grouping already reduced Hard FPR relative to the flat list on that old synthetic slice.
+That pattern, if it reappears, would mean that layout itself carries part of the effect.
+The leaked projection then removed false ``yes'' answers and also removed half of the true ``yes'' answers.
+The new projection is built so that this shortcut is closed.
+
+Several objections are already closed by the stand, not by a model score.
+The negative items are not ordinary missing-fact questions: each requested attribute remains present in the admissible set.
+The positive and negative sides of a pair are not distinguishable by unary or pairwise counts.
+The question names the admissible keys, so a later FPR drop cannot be attributed to a missing metadata field.
+On synthetic data, \texttt{docfilter} and \texttt{project} keep the same four halls; any difference between them is layout.
+On VersionQA, those two modes are different, because \texttt{docfilter} still shows other versions of the same document.
+
+The scored runs now choose among part of these outcomes.
+The selection pilot is a negative result for the uniform claim: projection raised FPR.
+The outside-match study shows a different and narrower effect.
+A full list becomes more likely to emit a false ``yes'' when an outside hall already satisfies the triple.
+Removing those outside records then helps on that contaminated list, and TPR rises rather than falls.
+The same removal does not help FPR when no outside hall holds the triple.
+Because both FPR and TPR rise after the outside match appears, part of the change may be a shift toward ``yes'', not only a mixing error.
+Projection also shortens the input, from about 766 tokens to about 478 tokens, so length remains a competing explanation for the projection contrasts.
+The length-matched contrast is the comparison of the two full lists, not the comparison with projection.
+
+The witness run shows a separate failure of evaluation.
+If unsupported ``yes'' answers are rewritten as refusals, FPR can be driven to zero while the model still fails to recover true ``yes'' answers.
+That is why the primary score in this paper remains the parsed label, with citation checks reported separately and not substituted for the label scores.
+
+The smaller readers show the two collapse modes already seen on Day 1.
+Qwen2.5-0.5B-Instruct answers ``yes'' on almost every original stand prompt and never cites an identifier.
+Qwen2.5-1.5B-Instruct answers ``no'' on every full mechanism prompt.
+A low FPR from that second reader is a constant-``no'' result.
+Hard-v4 closes two earlier design gaps: it compares the same question at one full-list length, and it adds a neutral control with the same length as the full list.
+Those properties are construction checks.
+They become evidence about projection only after a reader that can tell yes from no is scored on that set.
+
+\section{Limitations and Ethics}
+The original synthetic set is 100 permutations of one logical form.
+It isolates the mechanism.
+It does not show behaviour on live emergency reports.
+The synthetic prompts are short table-like records in Russian.
+A gain on this stand would not by itself be evidence that HyperGraphRAG retrieval improved.
+VersionQA pairs are constructed on real statute text, but they test version mixing rather than the matched triple.
+They have passed a machine check and have not yet passed a human reading.
+ConditionalQA is downloaded and not evaluated.
+ICEWS14 is not downloaded.
+The Day-2 stand shows prepared hyperedges.
+It does not measure extraction errors of a full HyperGraphRAG index.
+HyperTSRAG, T-GRAG and the Karpov filter were not reproduced here.
+The scored readers are Qwen3-4B-Instruct-2507, Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct.
+Results may not transfer across model sizes.
+The 10-point rule is operational, not a powered test.
+Pilot items and the new stand use different constructions and must not be pooled.
+The Day-1 pilot used 20 synthetic pairs; the new stand uses 100.
+The selection-pilot summary records the identifier of the original stand task file.
+The outside-match study uses a later generator and one model.
+Their notebook copy has no executed outputs, and the raw Qwen3-4B answer files were not attached.
+Run \texttt{02\_witness} is weaker still: only a chat summary remains.
+Qwen3-4B has not scored grouping without selection or the document filter.
+The 0.5B stand revision hash is missing.
+Hard-v1 to hard-v3 remain prompt-audit material.
+Hard-v4 has a completed export check and no model score.
+
+Synthetic halls are fictional.
+VersionQA-Legal contains public statute text, not personal data.
+ConditionalQA authors restrict the set to NLP research and state that answers were not checked by lawyers.
+A system that emits a joint ``yes'' from incompatible regulations is a safety risk in emergency use; this intensive draft does not deploy such a system.
+Unfinished checks are reopening the selection-pilot archive, scoring grouping and the document filter on Qwen3-4B, human review of the 20 VersionQA pairs, a within-item order swap, a model run on hard-v4, and any claim about full HyperGraphRAG.
+
+\section{Conclusion and Future Work}
+The research question is not answered by a uniform gain.
+Dynamic projection by query metadata is implemented so that it filters admissible hyperedges and does not precompute the triple.
+The matched synthetic set, the oracle and the leakage audit are complete.
+On the scored selection pilot, projection raised FPR from 19/100 to 36/100.
+On the outside-match study, an outside triple match raised FPR from 16/100 to 41/100, and projection then lowered that contaminated FPR to 22/100 while raising TPR.
+When no outside hall held the triple, projection did not lower FPR.
+The locked hypothesis is therefore not supported as a general claim.
+The verified contribution at this stage is the protocol, the leakage-safe stand, and these bounded synthetic results.
+Hard-v4 now holds length fixed and adds a neutral control, and it still has no model score.
+The next step is to reopen the selection-pilot archive, score grouping and the document filter on Qwen3-4B, and run a reader that can tell yes from no on hard-v4.
+
+\section{References and Reproducibility}
+\renewcommand{\refname}{References}
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\subsection*{Reproducibility materials}
+The public code repository for this project is \url{https://github.com/olegp282/sapfir}.
+At the time of this draft that GitHub repository was empty.
+The paths below refer to the working materials used to write this draft, not to files already present on GitHub.
+Code, data and logs live in this working tree until they are uploaded.
+Rebuild the stand with \path{scripts/generate_synthetic.py}, \path{scripts/prepare_stand.py} and \path{scripts/mine_versionqa.py}.
+Independent checks are \path{scripts/verify_stand.py} and \path{scripts/score_run.py}.
+Synthetic seed: 2209.
+Materials are listed as \path{source/synthetic/pairs.json}, \path{stand/synthetic/} and \path{stand/versionqa/}.
+The current generator is \path{generators/harder_v4.py}.
+Its export is \path{stand/hard-v4/}.
+Hard-v4 seed: 20261219.
+
+The VersionQA-Legal revision hash is \path{6490cd770a69ddb451fed57a7cddf8ada9824f16}.
+The pilot notebook is \path{pilot/graphrag-h1-joint-context-pilot.ipynb}.
+The Kaggle stand notebook is \path{stand/day2-kaggle.ipynb}.
+The official HyperGraphRAG notebook is \path{stand/hypergraphrag-kaggle.ipynb}.
+The scored Kaggle notebook and journal are \path{experiments/SAPFIR_logged.ipynb} and \path{experiments/SAPFIR_log.md}.
+The 0.5B stand answers are in \path{experiments/stand-0.5b/}.
+The 1.5B mechanism answers are in \path{experiments/outside-1.5b/}.
+Selection-pilot seed: 2209.
+Outside-match seed: 19012209.
+Mechanism-pilot seed: 29122026.
+Downloaded related papers are in \path{related-work/papers/}.
+The working machine for this draft has no NVIDIA GPU.
+The scored runs were executed on Tesla T4 cards.
+\end{document}

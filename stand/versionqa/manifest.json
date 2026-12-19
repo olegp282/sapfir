@@ -1,0 +1,35 @@
+{
+  "source": "VersionQA-Legal",
+  "n_pairs": 20,
+  "n_questions": 40,
+  "n_tasks": 160,
+  "documents": [
+    "data_protection_act_2018/part_4",
+    "data_protection_act_2018/part_6",
+    "equality_act_2010/part_11",
+    "equality_act_2010/part_16",
+    "finance_act_2003/part_3",
+    "finance_act_2003/schedule_10_part_6",
+    "finance_act_2003/schedule_10_part_7",
+    "finance_act_2003/schedule_4ZA_part_2",
+    "finance_act_2003/schedule_7_part_2",
+    "income_tax_earnings_pensions_act_2003/part_10",
+    "income_tax_earnings_pensions_act_2003/part_11",
+    "income_tax_earnings_pensions_act_2003/part_13",
+    "income_tax_earnings_pensions_act_2003/part_8",
+    "income_tax_earnings_pensions_act_2003/schedule_4_part_4",
+    "income_tax_earnings_pensions_act_2003/schedule_4_part_6",
+    "income_tax_earnings_pensions_act_2003/schedule_5_part_3",
+    "income_tax_earnings_pensions_act_2003/schedule_5_part_7",
+    "income_tax_earnings_pensions_act_2003/schedule_5_part_8",
+    "income_tax_earnings_pensions_act_2003/schedule_7_part_3",
+    "income_tax_earnings_pensions_act_2003/schedule_7_part_7"
+  ],
+  "modes": [
+    "full",
+    "docfilter",
+    "group",
+    "project"
+  ],
+  "note": "Это свои пары по текстам закона, не исходные 547 вопросов. Эталон: все три положения есть в тексте запрошенной версии. На отрицательном примере отсутствующее в запрошенной версии положение может пропасть после проекции: это фильтр версии, не утечка совместного пересечения. Утечкой считается только пропажа положения, которое было в запрошенной версии."
+}
